@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-09-30
+
+### Added
+
+- `references/trendmicro-tippingpoint-deflate-bypass.md`: disclosure reference for Trend Micro TippingPoint IPS deflate-encoding inspection bypass submitted to PSIRT on 2026-03-26; documents the root cause, PoC results, suggested remediation, and relationship to TC-18
+- `scripts/tippingpoint_deflate_poc.py`: sanitized minimal PoC script from the PSIRT submission; sends plain, gzip, and deflate variants of the same JNDI payload to compare IPS detection behavior
+
+### Changed
+
+- linked TippingPoint deflate bypass disclosure to TC-18 reference and vendor decompression settings table
+
 ## 2026-05-06
 
 ### Added
