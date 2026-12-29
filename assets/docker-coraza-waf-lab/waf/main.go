@@ -2,12 +2,14 @@ package main
 
 import (
 	"context"
+	"encoding/json"
 	"fmt"
 	"log"
 	"net/http"
 	"net/http/httputil"
 	"net/url"
 	"os"
+	"strings"
 	"sync"
 	"time"
 
@@ -18,8 +20,10 @@ import (
 )
 
 var (
-	blockedRules sync.Map
-	wafLogFile   *os.File
+	blockedRules  sync.Map
+	wafLogFile    *os.File
+	requestMu     sync.Mutex
+	detectionOnly bool
 )
 
 type RuleInfo struct {
@@ -77,11 +81,20 @@ func createWAF() coraza.WAF {
 		logger = debuglog.Default().WithLevel(debuglog.LevelDebug)
 	}
 
+	configPath := os.Getenv("WAF_CONFIG")
+	if configPath == "" {
+		configPath = "./coraza.conf"
+	}
+	configBytes, err := os.ReadFile(configPath)
+	if err != nil {
+		log.Fatal(err)
+	}
+	detectionOnly = strings.Contains(string(configBytes), "SecRuleEngine DetectionOnly")
 	waf, err := coraza.NewWAF(
 		coraza.NewWAFConfig().
 			WithErrorCallback(logError).
 			WithDebugLogger(logger).
-			WithDirectivesFromFile("./coraza.conf"),
+			WithDirectivesFromFile(configPath),
 	)
 	if err != nil {
 		log.Fatal(err)
@@ -96,7 +109,7 @@ func logError(mr types.MatchedRule) {
 		Message:  mr.Message(),
 		Severity: mr.Rule().Severity().String(),
 	})
-	logWAF("[BLOCKED] Rule %d: %s [%s]\n", mr.Rule().ID(), mr.Message(), mr.Rule().Severity().String())
+	logWAF("[MATCHED] Rule %d: %s [%s]\n", mr.Rule().ID(), mr.Message(), mr.Rule().Severity().String())
 }
 
 type responseWriter struct {
@@ -111,8 +124,12 @@ func (rw *responseWriter) WriteHeader(code int) {
 
 func loggingMiddleware(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		// The lab callback exposes the URI, so serialize requests before joining its rule to a request ID.
+		requestMu.Lock()
+		defer requestMu.Unlock()
 		start := time.Now()
 		uri := r.URL.String()
+		requestID := r.Header.Get("X-TC28-Request-ID")
 
 		logWAF("[REQ] %s %s | Content-Type: %s | Length: %d\n",
 			r.Method, uri, r.Header.Get("Content-Type"), r.ContentLength)
@@ -126,9 +143,30 @@ func loggingMiddleware(next http.Handler) http.Handler {
 		duration := time.Since(start)
 
 		var ruleInfo string
+		matched := false
+		ruleID := 0
 		if info, ok := blockedRules.LoadAndDelete(uri); ok {
 			ri := info.(*RuleInfo)
-			ruleInfo = fmt.Sprintf(" | BLOCKED by rule %d: %s", ri.RuleID, ri.Message)
+			label := "MATCHED"
+			if !detectionOnly && wrapped.statusCode == http.StatusForbidden {
+				label = "BLOCKED"
+			}
+			ruleInfo = fmt.Sprintf(" | %s by rule %d: %s", label, ri.RuleID, ri.Message)
+			matched = true
+			ruleID = ri.RuleID
+		}
+		if requestID != "" {
+			action := "pass"
+			if matched && !detectionOnly && wrapped.statusCode == http.StatusForbidden {
+				action = "block"
+			}
+			event, _ := json.Marshal(map[string]interface{}{
+				"event_type": "tc28-control", "request_id": requestID,
+				"rule_matched": matched, "control_action": action,
+				"enforcement_confirmed": matched && action == "block",
+				"rule_id":               ruleID,
+			})
+			logWAF("%s\n", event)
 		}
 
 		logWAF("[RES] %s %s | %d | %v%s\n",

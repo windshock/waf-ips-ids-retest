@@ -38,6 +38,29 @@ const server = http.createServer((req, res) => {
       parser: "busboy",
     };
 
+    // TC-28 uses a side-effect-free handler. Keep parsing and consumption separate.
+    if (!contentType.includes("multipart/form-data") &&
+        (parsedUrl.pathname === "/search" || parsedUrl.pathname === "/tc28/consume" ||
+         parsedUrl.pathname === "/tc28/no-consume")) {
+      const parameter = req.headers["x-tc28-parameter"] || "term";
+      const values = parsedUrl.searchParams.getAll(parameter);
+      const consumes = parsedUrl.pathname !== "/tc28/no-consume";
+      const state = !consumes ? "not-consumed" : values.length === 0 ? "absent" :
+        values[0] === "" ? "empty" : values.length > 1 ? "multiple" : "value";
+      return respond(res, {
+        ...base, parsed_fields: {},
+        request_id: req.headers["x-tc28-request-id"] || null,
+        raw_request_target: req.url,
+        selected_parameter: parameter,
+        consumed_value: consumes && values.length ? values[0] : null,
+        consumption_policy: "first-value",
+        handler_id: parsedUrl.pathname,
+        consumption_state: state,
+        consumption_confirmed: consumes && values.length > 0,
+        evidence_source: "tc28-handler",
+      });
+    }
+
     if (req.method !== "POST" || !contentType.includes("multipart/form-data")) {
       return respond(res, { ...base, parsed_fields: {} });
     }

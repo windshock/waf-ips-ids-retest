@@ -20,7 +20,7 @@ Use this map to understand whether a TC has a direct runner, needs target-specif
 | TC-25 | conditional | no default runner | only if the target actually supports HTTP/3 |
 | TC-26 | conditional | no default runner | only if the target actually uses websocket or SSE |
 | TC-27 | automated | `scripts/run_tc27_multipart_probe.py` | requires POST endpoint accepting multipart/form-data; 9 cases (safe baseline, plain marker detection control, 7 differential) included by default; use benign `--probe-value` unless the Coraza white-box lab is active; bypass verdicts require backend parsed-field or backend-log evidence |
-| TC-28 | automated with contract | `scripts/run_tc28_url_differential_probe.py` | inert URL query cases by default; exact request target and key required; path/method cases opt-in; rule/action and backend-selected value still need target evidence |
+| TC-28 | automated with contract | `scripts/run_tc28_url_differential_probe.py` | inert URL query cases by default; path/method cases opt-in; handler consumption is recorded only from correlated handler evidence; rule/action require correlated device logs; absent evidence remains unknown |
 
 `manual-only` does not mean optional. It means the generic skill cannot safely automate the target-specific contract without more context.
 

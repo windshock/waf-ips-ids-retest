@@ -76,7 +76,7 @@ For `TC-27`, `TC-28`, `MULTIPART-PARSER`, `MULTIPART-H2-DOWNGRADE`, or any findi
 - `backend_response_path`, `backend_log_path`, or an equivalent origin artifact path
 - `parsed_fields`, selected backend value, or application-consumed value
 - `backend_probe_seen=yes|no|unknown`
-- For TC-28, the ordered query values selected by the control and backend, plus the normalized route and method when those variants are used
+- For TC-28, retain ordered parsed query values separately from the handler's consumption state/value. Record request-correlated `rule_matched`, `control_action`, and enforcement evidence independently. Missing action or consumption evidence requires inconclusive or visibility-limited wording; a detected rule is not a blocked request.
 
 Fail the handoff check if a parser bypass finding has only WAF/IPS/IDS evidence. If the probe is present only in raw body, epilogue, trailing bytes, or body hex, downgrade the finding to `WAF inspection gap` or `not exploitable against this backend parser`.
 

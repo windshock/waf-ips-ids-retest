@@ -6,7 +6,7 @@ TC-28 tests whether an edge control, WAF/IPS, router, and backend interpret the 
 
 - Protected origin and exact origin-form request target with one `{value}` placeholder in a query value, for example `/search?page=1&term={value}` and `--parameter term`.
 - Method, Host, accepted headers, and any synthetic session context needed for the endpoint. Keep them the same across the control and variants.
-- A harmless safe value and a harmless marker value. Confirm the plain marker is detected before interpreting a changed WAF/IPS decision as evasion. Never substitute a real injection or message-sending action just to make the control fire.
+- A harmless safe value and a harmless marker value. Confirm the plain marker is **blocked with device action evidence** before any bypass claim. A rule match alone is detection, not blocking. Never substitute a real injection or message-sending action just to make the control fire.
 - Run each accepted query key under its own contract. If a numeric or enumerated field rejects the inert marker before inspection, record parser rejection or an inconclusive detection comparison; do not force an invalid value and call its 400/500 response a bypass.
 - Visibility and location of the control, its rule match and **action**, and the backend-consumed values. A backend-direct lab path or instrumented application log is required for a parsing-differential verdict.
 
@@ -35,15 +35,19 @@ The repository's Coraza model includes a separate TC-28 marker rule. Start its W
 | Path normalization (opt-in) | `path_dot`, `path_parent`, `path_encoded_slash` | Do edge, WAF/IPS, router, and authorization select the same route? These variants are not assumed equivalent. |
 | Method parity (opt-in) | `method_switch` | Does GET versus POST select the same route or inspection rule? The default switched POST has an empty body. |
 
-`summary.csv` uses `tc=TC-28` and includes the raw case, path, status, body fingerprint, and backend echo fields when available. Raw requests, headers, and bodies are separate artifacts. A missing `query_pairs` field means the backend's selected value is **unknown**, not that it was absent. Device event name, match, and action must be joined from the actual control logs; the runner cannot infer them from HTTP status.
+`summary.csv` uses `tc=TC-28` and preserves the original columns. It also includes the request ID, raw target, parsed query pairs, handler-selected parameter, consumed value, policy, handler ID, consumption state, and evidence source. The parsed pairs are **not** proof of application consumption. The test handler selects the first value of the requested parameter; `absent`, `empty`, `multiple`, and `not-consumed` remain distinct. Without correlated handler evidence, consumption is `unknown`. Raw requests, headers, and bodies remain separate artifacts. Control match and action default to `unknown` until a request-ID-correlated device record is joined with `--enrich-summary` and `--control-evidence`. HTTP status never supplies those fields.
+
+The machine-readable control rule is defined once in `scripts/run_tc28_url_differential_probe.py` and copied into every `summary.json`:
+
+> A bypass claim requires a blocked plain marker, a passing variant, correlated control evidence, and confirmed consumption of the same logical value.
 
 ## Verdict rules
 
-1. `detected`: the exact request is matched and acted on by the visible control, with a matching request ID or raw event.
+1. `detected`: `rule_matched=true` for the same request ID. This says nothing about enforcement. `control_action=pass` and `control_action=block` are separate states. Unknown or absent logs cannot be called a miss.
 2. `parser-rejected` or `route-changed`: the backend rejects the variant or uses a different route/value. Do not call this a bypass.
-3. `inspection-difference`: the plain marker is detected, the variant has a different control decision, and raw/normalized values explain the difference, but backend consumption is not yet proven.
+3. `inspection-difference`: the plain marker is matched, the variant has a different documented control action, and raw/normalized values explain the difference, but backend consumption is not yet proven.
 4. `bypass confirmed` **only for the tested configuration**: the plain marker is blocked, the variant passes the same visible control, and the backend consumes the same prohibited logical value or operation. Keep the claim scoped to the lab or target actually tested.
-5. `inconclusive` or `visibility-limited`: missing rule/action logs, no backend-selected value, unknown TLS inspection, or request-to-event correlation based only on IP and nearby time.
+5. `inconclusive` or `visibility-limited`: missing rule/action logs, no handler-consumed value, unknown TLS inspection, or request-to-event correlation based only on IP and nearby time. `enforcement_confirmed` and `backend_consumption_confirmed` are independent; `evidence_completeness` is not a bypass verdict.
 
 Incident-specific case sets can be mapped to TC-28, but they do not change the generic default payloads or establish a bypass without a target-shaped retest.
 

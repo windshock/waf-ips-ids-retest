@@ -1,0 +1,113 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: tc28-evidence-lab
+spec:
+  backoffLimit: 0
+  activeDeadlineSeconds: 1200
+  template:
+    metadata:
+      labels:
+        app: tc28-evidence-lab
+    spec:
+      restartPolicy: Never
+      initContainers:
+        - name: build-waf
+          image: golang:1.23-alpine
+          command: ["/bin/sh", "-ec"]
+          args:
+            - cp /source/* /work/; cd /work; CGO_ENABLED=0 go build -o waf-proxy main.go; sed 's/SecRuleEngine On/SecRuleEngine DetectionOnly/' coraza.conf > detection-only.conf
+          resources:
+            requests: {cpu: 200m, memory: 256Mi, ephemeral-storage: 1Gi}
+            limits: {memory: 1Gi, ephemeral-storage: 3Gi}
+          volumeMounts:
+            - {name: waf-source, mountPath: /source, readOnly: true}
+            - {name: waf-work, mountPath: /work}
+        - name: install-backend
+          image: node:20-slim
+          command: ["/bin/sh", "-ec"]
+          args: ["cp /source/* /work/; npm install --omit=dev --prefix /work"]
+          resources:
+            requests: {cpu: 100m, memory: 128Mi}
+            limits: {memory: 512Mi}
+          volumeMounts:
+            - {name: backend-source, mountPath: /source, readOnly: true}
+            - {name: backend-work, mountPath: /work}
+        - name: backend
+          image: node:20-slim
+          restartPolicy: Always
+          command: ["node", "/work/server.js"]
+          startupProbe:
+            tcpSocket: {port: 3000}
+            periodSeconds: 2
+            failureThreshold: 30
+          resources:
+            requests: {cpu: 50m, memory: 64Mi}
+            limits: {memory: 256Mi}
+          volumeMounts:
+            - {name: backend-work, mountPath: /work}
+        - name: waf
+          image: alpine:3.19
+          restartPolicy: Always
+          workingDir: /work
+          command: ["/work/waf-proxy"]
+          env:
+            - {name: BACKEND_URL, value: "http://127.0.0.1:3000"}
+            - {name: PROXY_PORT, value: "9090"}
+          startupProbe:
+            tcpSocket: {port: 9090}
+            periodSeconds: 2
+            failureThreshold: 30
+          resources:
+            requests: {cpu: 50m, memory: 64Mi}
+            limits: {memory: 256Mi}
+          volumeMounts:
+            - {name: waf-work, mountPath: /work}
+            - {name: waf-logs, mountPath: /var/log/waf}
+        - name: detection-only
+          image: alpine:3.19
+          restartPolicy: Always
+          workingDir: /work
+          command: ["/work/waf-proxy"]
+          env:
+            - {name: BACKEND_URL, value: "http://127.0.0.1:3000"}
+            - {name: PROXY_PORT, value: "9092"}
+            - {name: WAF_CONFIG, value: "./detection-only.conf"}
+          startupProbe:
+            tcpSocket: {port: 9092}
+            periodSeconds: 2
+            failureThreshold: 30
+          resources:
+            requests: {cpu: 50m, memory: 64Mi}
+            limits: {memory: 256Mi}
+          volumeMounts:
+            - {name: waf-work, mountPath: /work}
+            - {name: waf-logs, mountPath: /var/log/waf}
+      containers:
+        - name: probe
+          image: python:3.12-alpine
+          command: ["/bin/sh", "-ec"]
+          args:
+            - python3 /scripts/run_tc28_url_differential_probe.py --url http://127.0.0.1:9090/ --backend-url http://127.0.0.1:3000/ --request-target '/search?term={value}' --parameter term --output-dir /evidence; python3 /scripts/run_tc28_url_differential_probe.py --enrich-summary /evidence --control-evidence /waf-logs/waf.log; python3 /scripts/verify_tc28_k8s.py --evidence /evidence --control-log /waf-logs/waf.log; python3 /scripts/run_tc27_multipart_probe.py --url http://127.0.0.1:9090/ --output-dir /evidence/tc27-protected; cp /waf-logs/waf.log /evidence/waf.log; python3 /scripts/tc28_artifacts.py emit /evidence
+          resources:
+            requests: {cpu: 50m, memory: 64Mi}
+            limits: {memory: 256Mi}
+          volumeMounts:
+            - {name: runner-source, mountPath: /scripts, readOnly: true}
+            - {name: waf-logs, mountPath: /waf-logs, readOnly: true}
+            - {name: evidence, mountPath: /evidence}
+      volumes:
+        - name: waf-source
+          configMap: {name: tc28-waf-source}
+        - name: backend-source
+          configMap: {name: tc28-backend-source}
+        - name: runner-source
+          configMap: {name: tc28-runner-source}
+        - name: waf-work
+          emptyDir: {}
+        - name: backend-work
+          emptyDir: {}
+        - name: waf-logs
+          emptyDir: {}
+        - name: evidence
+          emptyDir: {}

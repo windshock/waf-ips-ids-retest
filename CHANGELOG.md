@@ -8,6 +8,7 @@
 
 ### Changed
 
+- TC-28 now separates parsed query pairs from handler-consumed values and rule matches from enforced actions; unknown evidence stays unknown. Added a Kubernetes-only evidence lab and twelve verification checks.
 - TC-27 now includes a plain marker positive detection control before evaluating multipart variants
 - Suricata sensor base moved to Debian trixie after its bookworm package became unavailable
 

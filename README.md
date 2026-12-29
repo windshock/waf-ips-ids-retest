@@ -18,6 +18,8 @@ This repository ships as a skill for AI coding assistants. The entrypoint is [`S
 - sample Docker origin lab for response-family, parser, and proxy-shape calibration
 - white-box Coraza WAF lab for TC-27 multipart grammar differentials
 - TC-28 URL query, path, and method interpretation differential runner with incident-independent controls
+- TC-28 request-correlated handler consumption and WAF action evidence; isolated Kubernetes validation in `assets/k8s-tc28-lab/README.md`
+- TC-28 measured Kubernetes results: `references/tc28_k8s_validation.md` (raw lab evidence stays local)
 - probe runners for TC-08 and TC-17 through TC-24, including dedicated TC-24 smuggling and multi-client fan-out probes
 
 ## Requirements

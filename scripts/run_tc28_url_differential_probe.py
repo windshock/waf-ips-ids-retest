@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import ipaddress
 import json
+import uuid
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import parse_qsl, urlsplit
@@ -85,23 +86,67 @@ def request_bytes(method: str, target: str, host: str, headers: list[str]) -> by
     return "\r\n".join(lines).encode("ascii")
 
 
-def parsed_body(path: str) -> tuple[str, str, str]:
+CONTROL_RULE = "A bypass claim requires a blocked plain marker, a passing variant, correlated control evidence, and confirmed consumption of the same logical value."
+EVIDENCE_FIELDS = ("request_id", "raw_request_target", "selected_parameter", "consumed_value",
+                   "consumption_policy", "handler_id", "consumption_state", "consumption_confirmed", "evidence_source")
+
+
+def parsed_body(path: str, request_id: str) -> dict[str, str]:
+    evidence = {key: "unknown" for key in EVIDENCE_FIELDS}
+    evidence.update({"backend_path": "", "parsed_path": "", "query_pairs": ""})
     try:
         body = json.loads(Path(path).read_text(encoding="utf-8"))
         pairs = body.get("query_pairs")
-        if not isinstance(pairs, list):
-            return "", "", ""
-        return str(body.get("path", "")), str(body.get("parsed_path", "")), json.dumps(pairs, ensure_ascii=False)
-    except (OSError, UnicodeError, json.JSONDecodeError):
-        return "", "", ""
+        if isinstance(pairs, list):
+            evidence.update({"backend_path": str(body.get("path", "")),
+                             "parsed_path": str(body.get("parsed_path", "")),
+                             "query_pairs": json.dumps(pairs, ensure_ascii=False)})
+        if body.get("evidence_source") == "tc28-handler" and body.get("request_id") == request_id:
+            for key in EVIDENCE_FIELDS:
+                value = body.get(key, "unknown")
+                evidence[key] = json.dumps(value, ensure_ascii=False) if isinstance(value, (bool, list, dict)) else str(value) if value is not None else "null"
+    except (OSError, UnicodeError, json.JSONDecodeError, TypeError):
+        pass
+    return evidence
+
+
+def enrich_summary(directory: Path, control_log: Path) -> None:
+    summary = json.loads((directory / "summary.json").read_text(encoding="utf-8"))
+    events: dict[str, list[dict]] = {}
+    for line in control_log.read_text(encoding="utf-8").splitlines():
+        if "{" not in line:
+            continue
+        try:
+            event = json.loads(line[line.find("{"):])
+        except json.JSONDecodeError:
+            continue
+        if isinstance(event, dict) and event.get("event_type") == "tc28-control" and event.get("request_id"):
+            events.setdefault(event["request_id"], []).append(event)
+    for row in summary["cases"]:
+        if row["side"] == "protected":
+            row.update({"rule_matched": "unknown", "control_action": "unknown",
+                        "enforcement_confirmed": "unknown", "control_evidence_source": "unknown",
+                        "evidence_completeness": "visibility-limited"})
+        matched = events.get(row["request_id"], [])
+        if row["side"] == "protected" and len(matched) == 1:
+            event = matched[0]
+            for key in ("rule_matched", "control_action", "enforcement_confirmed"):
+                value = event.get(key, "unknown")
+                row[key] = json.dumps(value) if isinstance(value, bool) else str(value)
+            row["control_evidence_source"] = str(control_log)
+            row["evidence_completeness"] = "complete" if row["consumption_confirmed"] != "unknown" and row["enforcement_confirmed"] != "unknown" else "visibility-limited"
+    dump_json(directory / "summary.json", summary)
+    write_csv(directory / "summary.csv", list(summary["cases"][0]), summary["cases"])
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--url", required=True, help="Protected origin, e.g. http://127.0.0.1:9091/")
+    parser.add_argument("--enrich-summary", help="Existing TC-28 output directory to join with control JSONL")
+    parser.add_argument("--control-evidence", help="Correlated control JSONL produced by the lab WAF")
+    parser.add_argument("--url", help="Protected origin, e.g. http://127.0.0.1:9091/")
     parser.add_argument("--backend-url", help="Optional lab backend origin for a direct control")
-    parser.add_argument("--request-target", required=True, help="Exact origin-form target with one {value} in a query value")
-    parser.add_argument("--parameter", required=True, help="Query key containing {value}")
+    parser.add_argument("--request-target", help="Exact origin-form target with one {value} in a query value")
+    parser.add_argument("--parameter", help="Query key containing {value}")
     parser.add_argument("--method", choices=("GET", "POST"), default="GET")
     parser.add_argument("--request-host", help="Host header; defaults to the protected origin host")
     parser.add_argument("--header", action="append", default=[], help="Additional contract header; repeat as needed")
@@ -112,8 +157,16 @@ def main() -> int:
     parser.add_argument("--allow-remote", action="store_true", help="Explicitly allow an approved non-loopback endpoint")
     parser.add_argument("--confirm-route-safety", action="store_true", help="Confirm remote path/method variants cannot cause side effects")
     parser.add_argument("--timeout", type=int, default=5)
-    parser.add_argument("--output-dir", required=True)
+    parser.add_argument("--output-dir")
     args = parser.parse_args()
+
+    if args.enrich_summary:
+        if not args.control_evidence:
+            parser.error("--enrich-summary requires --control-evidence")
+        enrich_summary(Path(args.enrich_summary), Path(args.control_evidence))
+        return 0
+    if not args.url or not args.request_target or not args.parameter or not args.output_dir:
+        parser.error("--url, --request-target, --parameter and --output-dir are required")
 
     try:
         protected = endpoint(args.url, args.allow_remote)
@@ -153,12 +206,14 @@ def main() -> int:
     for name, method, request_target in cases(target, parameter, safe, marker,
                                                args.include_path_variants, args.include_method_switch, args.method):
         for side, (scheme, connect_host, port) in sides:
-            raw = request_bytes(method, request_target, host, headers)
+            request_id = str(uuid.uuid4())
+            raw = request_bytes(method, request_target, host, headers +
+                                [f"X-TC28-Request-ID: {request_id}", f"X-TC28-Parameter: {parameter}"])
             response = send_raw_http(scheme=scheme, connect_host=connect_host, port=port,
                                      request_bytes=raw, timeout=args.timeout, sni=host)
             prefix = out / f"{name}_{side}"
             result = save_raw_http_artifacts(prefix, raw.decode("ascii"), response)
-            raw_path, parsed_path, pairs = parsed_body(result["body_path"])
+            evidence = parsed_body(result["body_path"], request_id)
             rows.append({
                 "timestamp": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                 "domain": host,
@@ -176,16 +231,21 @@ def main() -> int:
                 "request_target": request_target,
                 "http_code": result["http_code"],
                 "body_fingerprint": result["body_fingerprint"],
-                "backend_path": raw_path,
-                "parsed_path": parsed_path,
-                "query_pairs": pairs,
+                **evidence,
+                "request_id": request_id,
+                "rule_matched": "unknown",
+                "control_action": "unknown",
+                "enforcement_confirmed": "unknown",
+                "backend_consumption_confirmed": evidence["consumption_confirmed"],
+                "evidence_completeness": "visibility-limited",
+                "control_evidence_source": "unknown",
                 "request_path": f"{prefix.name}.request.txt",
                 "header_path": f"{prefix.name}.hdr",
                 "body_path": f"{prefix.name}.body",
             })
     dump_json(out / "summary.json", {
         "tc": "TC-28", "scope": "observation only; no automatic bypass verdict",
-        "control_rule": "plain marker must be detected; variant must reach backend with the same prohibited value",
+        "control_rule": CONTROL_RULE,
         "cases": rows,
     })
     write_csv(out / "summary.csv", list(rows[0]), rows)

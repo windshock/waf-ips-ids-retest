@@ -65,7 +65,7 @@ Capture these interpretation fields whenever a finding depends on deployment ass
 - cookie or duplicate-key ambiguity: chosen-value note
 - chunk or trailer parsing: raw request artifact and chunk layout
 - multipart or parser differentials: WAF/IPS decision evidence and backend parsed-field or backend-log evidence for the same request variant
-- TC-28 URL differentials: raw and normalized query pairs in order, selected value, path/router/auth decision, method, control action, and backend-consumed value
+- TC-28 URL differentials: request ID, raw target, ordered parsed query pairs, handler ID and consumption policy/state/value, `rule_matched`, `control_action`, `enforcement_confirmed`, `backend_consumption_confirmed`, `evidence_completeness`, and evidence source. Parsing is not consumption; detection is not blocking. Unknown evidence cannot support a confirmed conclusion.
 
 ## Conservative Rules
 

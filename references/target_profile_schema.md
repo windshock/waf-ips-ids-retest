@@ -27,7 +27,7 @@ Store reusable target facts separately from the run configuration.
 - `cookie_sensitive_paths`
 - `scheme_pairs`: optional explicit `http://` and `https://` pairs for timeout and parity comparison
 - `request_contracts`: optional list of reusable captured request-contract files for contract-aware mutation families
-- `tc28_contract`: approved URL-query contract with `url`, exact `request_target` containing `{value}`, `parameter`, and optional `method`, `backend_url`, and synthetic headers; required when TC-28 is in scope
+- `tc28_contract`: approved URL-query contract with `url`, exact `request_target` containing `{value}`, `parameter`, and optional `method`, `backend_url`, and synthetic headers; required when TC-28 is in scope. A handler-produced, request-correlated consumption record and device action record are required for a final bypass conclusion; a parser echo or HTTP code alone is insufficient.
 
 ## Example
 
