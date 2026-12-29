@@ -27,6 +27,7 @@ Store reusable target facts separately from the run configuration.
 - `cookie_sensitive_paths`
 - `scheme_pairs`: optional explicit `http://` and `https://` pairs for timeout and parity comparison
 - `request_contracts`: optional list of reusable captured request-contract files for contract-aware mutation families
+- `tc28_contract`: approved URL-query contract with `url`, exact `request_target` containing `{value}`, `parameter`, and optional `method`, `backend_url`, and synthetic headers; required when TC-28 is in scope
 
 ## Example
 
@@ -71,6 +72,11 @@ routing_headers:
   - Host
   - X-Forwarded-Host
   - Forwarded
+tc28_contract:
+  url: http://127.0.0.1:9091/
+  request_target: /v1/search?term={value}
+  parameter: term
+  method: GET
 tc_scope:
   core:
     - TC-01
@@ -88,6 +94,7 @@ tc_scope:
     - TC-22
     - TC-23
     - TC-24
+    - TC-28
   conditional:
     - TC-25
     - TC-26

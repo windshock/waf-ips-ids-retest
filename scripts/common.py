@@ -5,6 +5,7 @@ import json
 import re
 from pathlib import Path
 from typing import Any
+from urllib.parse import parse_qsl, urlsplit
 
 try:
     import yaml  # type: ignore
@@ -136,6 +137,27 @@ def compute_tc_readiness(profile: dict[str, Any], run_config: dict[str, Any]) ->
             ("raw_chunked", truthy(source.get("raw_chunked_ready"))),
         ],
     }
+
+    scope = profile.get("tc_scope", {})
+    tc28_selected = isinstance(scope, dict) and any(
+        isinstance(items, list) and "TC-28" in items for items in scope.values()
+    )
+    if tc28_selected:
+        contract = source.get("tc28_contract", {})
+        contract_ready = isinstance(contract, dict) and all(
+            contract.get(key) for key in ("url", "request_target", "parameter")
+        )
+        if contract_ready:
+            target = str(contract["request_target"])
+            key = str(contract["parameter"])
+            contract_ready = (
+                target.startswith("/")
+                and target.count("{value}") == 1
+                and (key, "{value}") in parse_qsl(urlsplit(target).query, keep_blank_values=True)
+            )
+        checks["TC-28"] = [
+            ("url_query_contract", contract_ready),
+        ]
 
     readiness: dict[str, dict[str, Any]] = {}
     for tc, entries in checks.items():

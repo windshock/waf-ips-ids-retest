@@ -69,6 +69,7 @@ Examples:
 - HTTP/2 downgrade
 - raw multipart or Content-Type variants
 - duplicate header or cookie canonicalization
+- URL query decoding, duplicate parameter selection, and optional path/method parity (TC-28)
 - compressed body inspection
 - cache key poisoning or unkeyed input
 - charset, chunk trailer, and conditional H3 or websocket parity

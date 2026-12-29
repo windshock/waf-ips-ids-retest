@@ -1,6 +1,6 @@
 ---
 name: waf-ips-ids-retest
-description: Use when retesting WAF, IPS, or IDS bypass findings — including Coraza, ModSecurity, or cloud WAFs; multipart grammar differentials (TC-27); HTTP request smuggling (TC-24); parser fail-open detection; response-origin triage; or producing SOC-ready evidence handoff. Provides readiness gates, hypothesis-driven interpretation, and conservative bypass verdicts.
+description: Use when retesting WAF, IPS, or IDS bypass findings — including Coraza, ModSecurity, or cloud WAFs; multipart grammar differentials (TC-27); URL query/path/method interpretation differentials (TC-28); HTTP request smuggling (TC-24); parser fail-open detection; response-origin triage; or producing SOC-ready evidence handoff. Provides readiness gates, hypothesis-driven interpretation, and conservative bypass verdicts.
 ---
 
 # WAF IPS IDS Retest
@@ -45,7 +45,7 @@ The goal is to determine two things before spending time on differential variant
 **If the Coraza white-box lab is available** (`assets/docker-coraza-waf-lab/`):
 1. Read `waf/coraza.conf` — this file documents the detection logic and the grammar un-equivalence gaps the rules cannot close.
 2. From the rule logic, identify which TC-27 variant is most likely to succeed and why (e.g., if the rule operates on decoded ARGS, then `utf16le_part_charset` may bypass it because Coraza does not decode utf-16le in multipart parts).
-3. Design the variant order accordingly rather than running all 8 blindly.
+3. Design the variant order accordingly rather than running every case blindly.
 
 Start the lab with:
 ```
@@ -147,6 +147,8 @@ Do not claim "bypass confirmed" from WAF/IPS status or WAF logs alone. For TC-27
 If the probe appears only in raw body, epilogue, trailing bytes, or body hex and not in backend parsed fields, report `WAF inspection gap` or `not exploitable against this backend parser`, not bypass. If backend evidence is unavailable, mark the result `inconclusive` or `visibility-limited`. Run TC-27 on plaintext `http://` when WAF/IPS visibility is required.
 
 Use `scripts/docker_multipart_parser_lab.sh` and `scripts/run_multipart_parser_probe.py` as calibration helpers when you need a smaller WAF-view vs backend-view lab or optional HTTP/2 edge rows. Compare the WAF-path artifacts with backend-direct artifacts before writing a verdict. Keep `MULTIPART-H2-DOWNGRADE` rows separate because they may prove HTTP/2 downgrade or edge normalization behavior rather than a pure multipart parser gap.
+
+When the question is URL decoding, repeated query keys, path normalization, or method-based inspection, use **TC-28**. Read `references/tc28_url_differentials.md`, capture the exact accepted URL/query contract, then run `scripts/run_tc28_url_differential_probe.py` with an inert safe value, a plain detection marker, and encoded/duplicate variants. Path and method switches are opt-in and require an isolated or approved contract with side effects disabled. Preserve ordered raw and backend-parsed query values, router/auth decision, and the control's actual event/action. A plain marker blocked by the control plus a variant that reaches the backend with the same prohibited logical value is required for a bypass verdict; HTTP 200 or a nearby same-IP event is insufficient. TC-17 covers duplicate headers, not query keys.
 
 For expanded edge-surface coverage, add canonicalization, compressed-body, cache-key, cookie, duplicate-key, charset, multipart/form-data parser, and chunk-trailer probes before concluding that parsing gaps are limited to the request body. For multipart/form-data parser questions, read `references/multipart_parser_differentials.md`, run the Docker calibration lab with `scripts/docker_multipart_parser_lab.sh`, then use `scripts/run_multipart_parser_probe.py` only against approved target endpoints. Keep optional HTTP/2 multipart rows separate as `MULTIPART-H2-DOWNGRADE` because they may prove HTTP/2 downgrade or edge normalization behavior rather than a pure multipart parser gap. For any TC that tests a potential inspection bypass technique (TC-08 split-packet, TC-12 oversize, TC-15 malformed JSON, TC-18 compression, TC-23 charset, multipart parser differentials), run the 4-cell verification matrix from `references/visibility_aware_finding.md` on the IPS-visible transport before claiming bypass. Treat HTTP/3 and websocket checks as conditional parity tests that run only when the target actually uses those protocols.
 
@@ -275,6 +277,7 @@ Read `references/evidence_model.md` and `references/soc_handoff.md` before drawi
 - `run_tc24_smuggling_probe.py`: send `quoted_string_crlf` and escaped LF/CR smuggling variants and annotate multi-response markers such as `status_chain=...`
 - `run_tc24_multiip_probe.sh`: run quoted-string CRLF fan-out probes from multiple isolated Docker clients on the same lab network and summarize full-success vs partial-failure clients
 - `run_tc27_multipart_probe.py`: send multipart/form-data differential probes covering duplicate boundary parameter, non-UTF8 bytes in part header, garbage outside boundary, UTF-16LE charset in field, duplicate Content-Type in field, and trailing space in boundary end marker; includes per-case fail-open classification
+- `run_tc28_url_differential_probe.py`: send inert, contract-aware URL percent-encoding and duplicate-query cases with optional path/method parity; save raw requests and backend echo values without an automatic bypass verdict
 - `run_multipart_parser_probe.py`: send HTTP/1.1 multipart/form-data parser differential probes, with optional HTTP/2 edge rows labeled separately as `MULTIPART-H2-DOWNGRADE`
 - `docker_suricata_inline_lab.sh`: run a local Suricata NFQUEUE inline lab to compare real IPS-style drops against proxy/app responses
 - `docker_sample_origin_lab.sh`: run a sample structure-calibration lab for redirects, short `400`, Next.js fallback, app JSON, static asset, and hold/no-response patterns
@@ -290,6 +293,7 @@ Read `references/evidence_model.md` and `references/soc_handoff.md` before drawi
 - `scheme_parity.md`: how to compare plaintext `http://` and `https://` behavior without conflating transport layers
 - `retest_process.md`: phase order, entry criteria, exit criteria, and blocked handling
 - `tc_matrix.md`: TC-specific prerequisites, controls, and minimum evidence
+- `tc28_url_differentials.md`: reusable URL interpretation differential contract, cases, and verdict rules
 - `evidence_model.md`: required evidence, status model, and conservative interpretation rules
 - `response_origin_triage.md`: how to distinguish edge-generated, inline-device, and upstream-app error responses
 - `service_situation_lab.md`: how to build a target-shaped local lab before interpreting ambiguous status codes

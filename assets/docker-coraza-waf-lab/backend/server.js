@@ -25,10 +25,13 @@ const server = http.createServer((req, res) => {
   req.on("end", () => {
     const rawBody = Buffer.concat(chunks);
     const contentType = req.headers["content-type"] || "";
+    const parsedUrl = new URL(req.url, "http://local.invalid");
 
     const base = {
       method: req.method,
       path: req.url,
+      parsed_path: parsedUrl.pathname,
+      query_pairs: [...parsedUrl.searchParams.entries()],
       headers: req.headers,
       raw_body_hex: rawBody.toString("hex"),
       raw_body_bytes: rawBody.length,

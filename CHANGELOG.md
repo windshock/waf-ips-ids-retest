@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-29
+
+### Added
+
+- TC-28 as a reusable URL query, path, and method interpretation differential test with an inert raw-HTTP runner, contract/readiness guidance, evidence rules, and Kubernetes lab control
+
+### Changed
+
+- TC-27 now includes a plain marker positive detection control before evaluating multipart variants
+- Suricata sensor base moved to Debian trixie after its bookworm package became unavailable
+
 ## 2026-09-30
 
 ### Added

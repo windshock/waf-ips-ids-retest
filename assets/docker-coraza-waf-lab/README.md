@@ -1,6 +1,6 @@
 # docker-coraza-waf-lab
 
-White-box WAF lab for TC-27 multipart grammar differential testing.
+White-box WAF lab for TC-27 multipart and TC-28 URL-query grammar differential testing.
 
 Architecture based on:
 - HacktronAI vercel-waf-env: https://github.com/HacktronAI/skills/tree/main/environments/vercel-waf-env
@@ -51,6 +51,8 @@ curl -s http://localhost:8009/execute \
 docker compose down
 ```
 
+For TC-28, run `scripts/run_tc28_url_differential_probe.py` with a safe query contract. The lab's rule 1010 blocks `RETEST-TC28-PROBE` when Coraza sees it in `ARGS`; compare the protected response with the backend-direct `query_pairs`.
+
 ## Files
 
 - `docker-compose.yml` - service definitions (waf, backend, executor)
@@ -65,6 +67,7 @@ docker compose down
 
 Read `waf/coraza.conf` before designing bypass variants. It documents
 the 5 grammar un-equivalence gaps from the React2Shell article inline.
+Rule 1010 is an inert TC-28 query detection control, not a production SQL-injection rule.
 
 ## Interpreting results
 

@@ -48,6 +48,9 @@ def build_cases(host: str, path: str, probe_value: str) -> list[tuple[str, bytes
     body_baseline = _part(b"q", safe_val) + _end()
     req_baseline = _request(host, path, body_baseline)
 
+    body_plain = _part(b"q", val) + _end()
+    req_plain = _request(host, path, body_plain)
+
     # duplicate_boundary_param: WAF uses last boundary, backend uses first (or vice versa)
     # Bypass 1 from the article: boundary=real; boundary=fake
     fake_boundary = "----FakeBoundaryTC27"
@@ -116,6 +119,7 @@ def build_cases(host: str, path: str, probe_value: str) -> list[tuple[str, bytes
 
     return [
         ("baseline_multipart",          req_baseline,      "clean multipart, safe value — control"),
+        ("plain_attack_marker",          req_plain,         "valid multipart with probe marker — detection control"),
         ("duplicate_boundary_param",    req_dup_boundary,  "Bypass1: boundary=real;boundary=fake — WAF/backend boundary disagreement"),
         ("non_utf8_header_byte",        req_non_utf8,      "Bypass2: 0x88 in CT param — fail-open when WAF rejects non-UTF8 headers"),
         ("garbage_before_boundary",     req_garbage_before,"garbage before first boundary marker — WAF pre-boundary inspection check"),

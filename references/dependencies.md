@@ -8,6 +8,8 @@
 
 If `PyYAML` is missing, use JSON files or install it before running `prereq_validator.py` and `generate_run_manifest.py`.
 
+For an isolated install: `python3 -m venv .venv` then `.venv/bin/python -m pip install 'PyYAML>=6,<7'`. Run the validator with `.venv/bin/python`. TC-28's raw HTTP probe itself uses only the Python standard library.
+
 ## Required by specific probe families
 
 - `sudo`, `tcpdump`, `scapy`

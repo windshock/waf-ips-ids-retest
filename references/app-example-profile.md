@@ -26,6 +26,11 @@ target:
     - "Forwarded"
   cacheable_paths:
     - "https://www.example-app.test/"
+  tc28_contract:
+    url: "https://api.example-app.test/"
+    request_target: "/api/search?term={value}"
+    parameter: "term"
+    method: "GET"
   encrypted_endpoints:
     - endpoint: "https://api.example-app.test/api/auth/login"
       mode: "crypted=1"
@@ -57,6 +62,7 @@ target:
       - "TC-22"
       - "TC-23"
       - "TC-24"
+      - "TC-28"
     conditional:
       - "TC-25"
       - "TC-26"

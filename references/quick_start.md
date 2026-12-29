@@ -19,8 +19,15 @@ Adjust at least these fields before running:
 
 ## 2. Validate readiness
 
+For YAML profiles, install the small parser dependency in an isolated environment:
+
 ```bash
-python3 scripts/prereq_validator.py \
+python3 -m venv .venv
+.venv/bin/python -m pip install 'PyYAML>=6,<7'
+```
+
+```bash
+.venv/bin/python scripts/prereq_validator.py \
   --profile assets/examples/profile.example.yaml \
   --run-config assets/examples/run-config.example.yaml
 ```
@@ -30,7 +37,7 @@ If the output shows `blocked`, fix the prerequisite instead of using a weaker fa
 ## 3. Generate a run manifest
 
 ```bash
-python3 scripts/generate_run_manifest.py \
+.venv/bin/python scripts/generate_run_manifest.py \
   --profile assets/examples/profile.example.yaml \
   --run-config assets/examples/run-config.example.yaml \
   --output ./run_manifest.md \
@@ -67,6 +74,19 @@ python3 scripts/run_tc17_canonical_probe.py \
   --url https://api.example.com/ \
   --output-dir ./tc17
 ```
+
+- TC-28 URL interpretation differential in an approved local lab:
+
+```bash
+python3 scripts/run_tc28_url_differential_probe.py \
+  --url http://127.0.0.1:9091/ \
+  --backend-url http://127.0.0.1:3009/ \
+  --request-target '/search?term={value}' \
+  --parameter term \
+  --output-dir ./tc28
+```
+
+The generic runner sends inert values; path and method variants require explicit flags. See `references/tc28_url_differentials.md` before interpreting a detection difference.
 
 - oversize:
 

@@ -46,7 +46,7 @@ Compare the output with the Query Windows section.
 
 `coverage_matrix.md` must include:
 
-- TC-01 through TC-27 when those rows are in scope
+- TC-01 through TC-28 when those rows are in scope
 - every non-TC helper category that appears in the CSV, such as `BODY-DETECTION`, `SCHEME-PARITY`, `MULTIPART-PARSER`, or `MULTIPART-H2-DOWNGRADE`
 
 ```bash
@@ -71,11 +71,12 @@ echo "meta=$META_COUNT handoff=$HANDOFF_COUNT"
 
 ## 7. Parser Differential Backend Evidence Exists
 
-For `TC-27`, `MULTIPART-PARSER`, `MULTIPART-H2-DOWNGRADE`, or any finding that uses parser-differential or bypass language, WAF/IPS logs are not enough. The handoff must include backend-side evidence for the same variant:
+For `TC-27`, `TC-28`, `MULTIPART-PARSER`, `MULTIPART-H2-DOWNGRADE`, or any finding that uses parser-differential or bypass language, WAF/IPS logs are not enough. The handoff must include backend-side evidence for the same variant:
 
 - `backend_response_path`, `backend_log_path`, or an equivalent origin artifact path
 - `parsed_fields`, selected backend value, or application-consumed value
 - `backend_probe_seen=yes|no|unknown`
+- For TC-28, the ordered query values selected by the control and backend, plus the normalized route and method when those variants are used
 
 Fail the handoff check if a parser bypass finding has only WAF/IPS/IDS evidence. If the probe is present only in raw body, epilogue, trailing bytes, or body hex, downgrade the finding to `WAF inspection gap` or `not exploitable against this backend parser`.
 

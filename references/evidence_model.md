@@ -65,6 +65,7 @@ Capture these interpretation fields whenever a finding depends on deployment ass
 - cookie or duplicate-key ambiguity: chosen-value note
 - chunk or trailer parsing: raw request artifact and chunk layout
 - multipart or parser differentials: WAF/IPS decision evidence and backend parsed-field or backend-log evidence for the same request variant
+- TC-28 URL differentials: raw and normalized query pairs in order, selected value, path/router/auth decision, method, control action, and backend-consumed value
 
 ## Conservative Rules
 
