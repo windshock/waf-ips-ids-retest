@@ -1,0 +1,40 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: legacy-labs-dind
+  namespace: waf-ips-ids-retest
+  labels:
+    app: legacy-labs-dind
+spec:
+  activeDeadlineSeconds: 3600
+  restartPolicy: Never
+  containers:
+    - name: docker
+      image: docker:27-dind
+      imagePullPolicy: IfNotPresent
+      securityContext:
+        privileged: true
+      env:
+        - {name: DOCKER_TLS_CERTDIR, value: ""}
+        - {name: DOCKER_HOST, value: "unix:///var/run/docker.sock"}
+      readinessProbe:
+        exec:
+          command: ["docker", "info"]
+        periodSeconds: 5
+        failureThreshold: 24
+      resources:
+        requests:
+          cpu: 500m
+          memory: 512Mi
+          ephemeral-storage: 2Gi
+        limits:
+          memory: 4Gi
+          ephemeral-storage: 10Gi
+      volumeMounts:
+        - {name: docker-data, mountPath: /var/lib/docker}
+        - {name: work, mountPath: /work}
+  volumes:
+    - name: docker-data
+      emptyDir: {sizeLimit: 10Gi}
+    - name: work
+      emptyDir: {sizeLimit: 512Mi}
