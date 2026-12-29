@@ -46,7 +46,7 @@ Compare the output with the Query Windows section.
 
 `coverage_matrix.md` must include:
 
-- TC-01 through TC-28 when those rows are in scope
+- TC-01 through TC-29 when those rows are in scope
 - every non-TC helper category that appears in the CSV, such as `BODY-DETECTION`, `SCHEME-PARITY`, `MULTIPART-PARSER`, or `MULTIPART-H2-DOWNGRADE`
 
 ```bash
@@ -79,6 +79,10 @@ For `TC-27`, `TC-28`, `MULTIPART-PARSER`, `MULTIPART-H2-DOWNGRADE`, or any findi
 - For TC-28, retain ordered parsed query values separately from the handler's consumption state/value. Record request-correlated `rule_matched`, `control_action`, and enforcement evidence independently. Missing action or consumption evidence requires inconclusive or visibility-limited wording; a detected rule is not a blocked request.
 
 Fail the handoff check if a parser bypass finding has only WAF/IPS/IDS evidence. If the probe is present only in raw body, epilogue, trailing bytes, or body hex, downgrade the finding to `WAF inspection gap` or `not exploitable against this backend parser`.
+
+## 8. Dynamic IP Enforcement Evidence
+
+For TC-29, verify the reported denominator, expected devices, observation end, timezone/clock uncertainty, and IDs linking each stage. T3 submission or T4 acceptance is not a T6 application or a T8 block. A block claim needs request-specific T8 device evidence; a full-device claim needs every expected device. Keep any missing stage or device `unknown`/`inconclusive`, and label synthetic fixture results as synthetic. Do not describe post-registration origin arrivals as a measured activation delay without comparable T7/T8 evidence.
 
 ## When To Run
 

@@ -2,6 +2,8 @@
 
 For TC-28, report matched rule, control action, enforcement, and handler consumption as separate observations tied to the same request ID. Do not turn `detected` into `blocked`, or parsed query pairs into consumed values. Missing or uncorrelated evidence is visibility-limited; the test runner does not make an automatic bypass verdict.
 
+For TC-29, separate detection, threshold, registration, manager receipt, device application, origin arrival, and a request-specific device block. Include the observation window, timezone and clock error, expected-device denominator, missing-device count, and evidence IDs. A registered IP or HTTP status alone does not prove a block; an incomplete chain stays inconclusive. Synthetic examples are not device measurements.
+
 Deliver evidence in a way the SOC can correlate without reinterpreting the test.
 
 ## Always include

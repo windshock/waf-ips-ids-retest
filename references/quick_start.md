@@ -88,6 +88,17 @@ python3 scripts/run_tc28_url_differential_probe.py \
 
 The generic runner sends inert values; path and method variants require explicit flags. See `references/tc28_url_differentials.md` before interpreting a detection difference.
 
+- TC-29 offline synthetic timing example (no traffic generated):
+
+```bash
+python3 scripts/analyze_tc29_enforcement.py \
+  --contract assets/examples/tc29-synthetic/contract.json \
+  --events assets/examples/tc29-synthetic/events.jsonl \
+  --output-dir ./tc29-offline
+```
+
+See `references/tc29_dynamic_blocking.md` before using anonymized real exports. The example result is synthetic and cannot measure a deployed device.
+
 - oversize:
 
 ```bash

@@ -10,6 +10,8 @@ If `PyYAML` is missing, use JSON files or install it before running `prereq_vali
 
 For an isolated install: `python3 -m venv .venv` then `.venv/bin/python -m pip install 'PyYAML>=6,<7'`. Run the validator with `.venv/bin/python`. TC-28's raw HTTP probe itself uses only the Python standard library.
 
+TC-29's offline analyzer and synthetic fixture generator use only the Python standard library. They do not need Kubernetes, Docker, vendor credentials, or network access.
+
 ## Required by specific probe families
 
 - `sudo`, `tcpdump`, `scapy`

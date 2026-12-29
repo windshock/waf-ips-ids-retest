@@ -66,6 +66,7 @@ Capture these interpretation fields whenever a finding depends on deployment ass
 - chunk or trailer parsing: raw request artifact and chunk layout
 - multipart or parser differentials: WAF/IPS decision evidence and backend parsed-field or backend-log evidence for the same request variant
 - TC-28 URL differentials: request ID, raw target, ordered parsed query pairs, handler ID and consumption policy/state/value, `rule_matched`, `control_action`, `enforcement_confirmed`, `backend_consumption_confirmed`, `evidence_completeness`, and evidence source. Parsing is not consumption; detection is not blocking. Unknown evidence cannot support a confirmed conclusion.
+- TC-29 dynamic IP enforcement: anonymized subject and cycle, policy scope/version, expected devices, event/job/request IDs and sources, T1-T8 with timezone and clock error, per-device T6 application and T8 block, T7 origin sightings by new/existing connection, incomplete denominator, and unaffected control latency/errors. Registration and API success are not enforcement. A missing T8 is `unknown`, not zero seconds.
 
 ## Conservative Rules
 

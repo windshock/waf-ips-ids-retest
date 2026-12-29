@@ -1,0 +1,11 @@
+{
+  "run_id": "synthetic-tc29",
+  "policy_scope": "web-lab",
+  "policy_version": "synthetic-v1",
+  "expected_devices": [
+    "sensor-a",
+    "sensor-b"
+  ],
+  "clock_uncertainty_ms": 0,
+  "observation_end": "2026-01-02T00:00:00+00:00"
+}
