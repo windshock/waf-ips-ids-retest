@@ -3,3 +3,5 @@ __pycache__/
 .venv/
 .DS_Store
 /artifacts/tc28-k8s-*/
+/analysis/*-payload-and-blocking.md
+/references/*_tc6_url_retest.md

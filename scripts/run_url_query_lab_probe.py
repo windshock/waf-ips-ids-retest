@@ -99,7 +99,7 @@ def main() -> int:
                 "query_pairs": json.dumps(result["query_pairs"], ensure_ascii=False),
                 "body_path": Path(result["body_path"]).name,
             })
-    dump_json(out / "summary.json", {"scope": "local parser calibration only; not an OCB WAF bypass test", "cases": rows})
+    dump_json(out / "summary.json", {"scope": "local parser calibration only; not a deployed WAF bypass test", "cases": rows})
     write_csv(out / "summary.csv", list(rows[0]), rows)
     if args.waf_log_path:
         (out / "waf.log").write_bytes(Path(args.waf_log_path).read_bytes())
