@@ -20,6 +20,7 @@ This repository ships as a skill for AI coding assistants. The entrypoint is [`S
 - TC-28 URL query, path, and method interpretation differential runner with incident-independent controls
 - TC-28 request-correlated handler consumption and WAF action evidence; isolated Kubernetes validation in `assets/k8s-tc28-lab/README.md`
 - TC-28 measured Kubernetes results: `references/tc28_k8s_validation.md` (raw lab evidence stays local)
+- anonymized incident URL case notes in `references/tc28_incident_url_cases.md` and offline analysis in `analysis/distributed-web-incident-2026-12-28.md` (not a confirmed bypass)
 - legacy Kubernetes lab procedures in `deploy/k8s/README.md`; direct TC-28 validation uses `assets/k8s-tc28-lab/README.md`
 - probe runners for TC-08 and TC-17 through TC-24, including dedicated TC-24 smuggling and multi-client fan-out probes
 
