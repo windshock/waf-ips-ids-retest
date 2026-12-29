@@ -107,8 +107,12 @@ class TC29AnalysisTest(unittest.TestCase):
             self.assertEqual(result["summary"]["complete_groups"], count * 2)
 
     def test_batch_jobs_are_counted_separately_from_ip_count(self):
-        self.assertEqual(self.run_case("batch", count=10)["summary"]["distinct_jobs"], 1)
-        self.assertEqual(self.run_case("individual", count=10)["summary"]["distinct_jobs"], 10)
+        batch = self.run_case("batch", count=10)
+        individual = self.run_case("individual", count=10)
+        self.assertEqual(batch["summary"]["distinct_jobs"], 1)
+        self.assertEqual(individual["summary"]["distinct_jobs"], 10)
+        self.assertEqual(batch["cases"][0]["submission_mode"], "batch")
+        self.assertEqual(individual["cases"][0]["submission_mode"], "individual")
 
     def test_unaffected_control_has_no_enforcement_claim(self):
         row = self.run_case("unaffected-control")["cases"][0]

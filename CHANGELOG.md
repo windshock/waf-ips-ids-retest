@@ -5,6 +5,7 @@
 ### Added
 
 - TC-29 partial offline analysis for dynamic IP enforcement timing, synthetic 1/10/50/100/200/500-subject fixtures, event correlation tests, and product-specific evidence notes. It does not change policies or send traffic.
+- A loopback-only Kubernetes HTTP model for TC-29, request/device-correlated T1-T8 records, completed-Job evidence recovery, and a measured synthetic-lab result. No production policy or device is exercised.
 
 ## 2026-12-29
 

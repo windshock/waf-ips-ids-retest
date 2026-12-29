@@ -1,0 +1,322 @@
+[
+  {
+    "device": "sensor-a",
+    "case_id": "DB-01",
+    "subject_key": "synthetic-normal",
+    "request_id": "synthetic-normal-trigger",
+    "status": 200,
+    "body": "synthetic-origin-ok"
+  },
+  {
+    "device": "sensor-a",
+    "case_id": "DB-01",
+    "subject_key": "synthetic-normal",
+    "request_id": "synthetic-normal-before",
+    "status": 200,
+    "body": "synthetic-origin-ok"
+  },
+  {
+    "device": "sensor-a",
+    "case_id": "DB-01",
+    "subject_key": "synthetic-normal",
+    "request_id": "synthetic-normal-after-sensor-a",
+    "status": 403,
+    "body": "synthetic-device-block"
+  },
+  {
+    "device": "sensor-b",
+    "case_id": "DB-01",
+    "subject_key": "synthetic-normal",
+    "request_id": "synthetic-normal-after-sensor-b",
+    "status": 403,
+    "body": "synthetic-device-block"
+  },
+  {
+    "device": "sensor-a",
+    "case_id": "DB-07",
+    "subject_key": "synthetic-partial",
+    "request_id": "synthetic-partial-trigger",
+    "status": 200,
+    "body": "synthetic-origin-ok"
+  },
+  {
+    "device": "sensor-a",
+    "case_id": "DB-07",
+    "subject_key": "synthetic-partial",
+    "request_id": "synthetic-partial-after-a",
+    "status": 403,
+    "body": "synthetic-device-block"
+  },
+  {
+    "device": "sensor-b",
+    "case_id": "DB-07",
+    "subject_key": "synthetic-partial",
+    "request_id": "synthetic-partial-after-b",
+    "status": 200,
+    "body": "synthetic-origin-ok"
+  },
+  {
+    "device": "sensor-a",
+    "case_id": "DB-05",
+    "subject_key": "synthetic-batch-00",
+    "request_id": "synthetic-batch-00-trigger",
+    "status": 200,
+    "body": "synthetic-origin-ok"
+  },
+  {
+    "device": "sensor-a",
+    "case_id": "DB-05",
+    "subject_key": "synthetic-batch-01",
+    "request_id": "synthetic-batch-01-trigger",
+    "status": 200,
+    "body": "synthetic-origin-ok"
+  },
+  {
+    "device": "sensor-a",
+    "case_id": "DB-05",
+    "subject_key": "synthetic-batch-02",
+    "request_id": "synthetic-batch-02-trigger",
+    "status": 200,
+    "body": "synthetic-origin-ok"
+  },
+  {
+    "device": "sensor-a",
+    "case_id": "DB-05",
+    "subject_key": "synthetic-batch-03",
+    "request_id": "synthetic-batch-03-trigger",
+    "status": 200,
+    "body": "synthetic-origin-ok"
+  },
+  {
+    "device": "sensor-a",
+    "case_id": "DB-05",
+    "subject_key": "synthetic-batch-04",
+    "request_id": "synthetic-batch-04-trigger",
+    "status": 200,
+    "body": "synthetic-origin-ok"
+  },
+  {
+    "device": "sensor-a",
+    "case_id": "DB-05",
+    "subject_key": "synthetic-batch-05",
+    "request_id": "synthetic-batch-05-trigger",
+    "status": 200,
+    "body": "synthetic-origin-ok"
+  },
+  {
+    "device": "sensor-a",
+    "case_id": "DB-05",
+    "subject_key": "synthetic-batch-06",
+    "request_id": "synthetic-batch-06-trigger",
+    "status": 200,
+    "body": "synthetic-origin-ok"
+  },
+  {
+    "device": "sensor-a",
+    "case_id": "DB-05",
+    "subject_key": "synthetic-batch-07",
+    "request_id": "synthetic-batch-07-trigger",
+    "status": 200,
+    "body": "synthetic-origin-ok"
+  },
+  {
+    "device": "sensor-a",
+    "case_id": "DB-05",
+    "subject_key": "synthetic-batch-08",
+    "request_id": "synthetic-batch-08-trigger",
+    "status": 200,
+    "body": "synthetic-origin-ok"
+  },
+  {
+    "device": "sensor-a",
+    "case_id": "DB-05",
+    "subject_key": "synthetic-batch-09",
+    "request_id": "synthetic-batch-09-trigger",
+    "status": 200,
+    "body": "synthetic-origin-ok"
+  },
+  {
+    "device": "sensor-a",
+    "case_id": "DB-05",
+    "subject_key": "synthetic-batch-00",
+    "request_id": "synthetic-batch-00-after-sensor-a",
+    "status": 403,
+    "body": "synthetic-device-block"
+  },
+  {
+    "device": "sensor-b",
+    "case_id": "DB-05",
+    "subject_key": "synthetic-batch-00",
+    "request_id": "synthetic-batch-00-after-sensor-b",
+    "status": 403,
+    "body": "synthetic-device-block"
+  },
+  {
+    "device": "sensor-a",
+    "case_id": "DB-05",
+    "subject_key": "synthetic-batch-01",
+    "request_id": "synthetic-batch-01-after-sensor-a",
+    "status": 403,
+    "body": "synthetic-device-block"
+  },
+  {
+    "device": "sensor-b",
+    "case_id": "DB-05",
+    "subject_key": "synthetic-batch-01",
+    "request_id": "synthetic-batch-01-after-sensor-b",
+    "status": 403,
+    "body": "synthetic-device-block"
+  },
+  {
+    "device": "sensor-a",
+    "case_id": "DB-05",
+    "subject_key": "synthetic-batch-02",
+    "request_id": "synthetic-batch-02-after-sensor-a",
+    "status": 403,
+    "body": "synthetic-device-block"
+  },
+  {
+    "device": "sensor-b",
+    "case_id": "DB-05",
+    "subject_key": "synthetic-batch-02",
+    "request_id": "synthetic-batch-02-after-sensor-b",
+    "status": 403,
+    "body": "synthetic-device-block"
+  },
+  {
+    "device": "sensor-a",
+    "case_id": "DB-05",
+    "subject_key": "synthetic-batch-03",
+    "request_id": "synthetic-batch-03-after-sensor-a",
+    "status": 403,
+    "body": "synthetic-device-block"
+  },
+  {
+    "device": "sensor-b",
+    "case_id": "DB-05",
+    "subject_key": "synthetic-batch-03",
+    "request_id": "synthetic-batch-03-after-sensor-b",
+    "status": 403,
+    "body": "synthetic-device-block"
+  },
+  {
+    "device": "sensor-a",
+    "case_id": "DB-05",
+    "subject_key": "synthetic-batch-04",
+    "request_id": "synthetic-batch-04-after-sensor-a",
+    "status": 403,
+    "body": "synthetic-device-block"
+  },
+  {
+    "device": "sensor-b",
+    "case_id": "DB-05",
+    "subject_key": "synthetic-batch-04",
+    "request_id": "synthetic-batch-04-after-sensor-b",
+    "status": 403,
+    "body": "synthetic-device-block"
+  },
+  {
+    "device": "sensor-a",
+    "case_id": "DB-05",
+    "subject_key": "synthetic-batch-05",
+    "request_id": "synthetic-batch-05-after-sensor-a",
+    "status": 403,
+    "body": "synthetic-device-block"
+  },
+  {
+    "device": "sensor-b",
+    "case_id": "DB-05",
+    "subject_key": "synthetic-batch-05",
+    "request_id": "synthetic-batch-05-after-sensor-b",
+    "status": 403,
+    "body": "synthetic-device-block"
+  },
+  {
+    "device": "sensor-a",
+    "case_id": "DB-05",
+    "subject_key": "synthetic-batch-06",
+    "request_id": "synthetic-batch-06-after-sensor-a",
+    "status": 403,
+    "body": "synthetic-device-block"
+  },
+  {
+    "device": "sensor-b",
+    "case_id": "DB-05",
+    "subject_key": "synthetic-batch-06",
+    "request_id": "synthetic-batch-06-after-sensor-b",
+    "status": 403,
+    "body": "synthetic-device-block"
+  },
+  {
+    "device": "sensor-a",
+    "case_id": "DB-05",
+    "subject_key": "synthetic-batch-07",
+    "request_id": "synthetic-batch-07-after-sensor-a",
+    "status": 403,
+    "body": "synthetic-device-block"
+  },
+  {
+    "device": "sensor-b",
+    "case_id": "DB-05",
+    "subject_key": "synthetic-batch-07",
+    "request_id": "synthetic-batch-07-after-sensor-b",
+    "status": 403,
+    "body": "synthetic-device-block"
+  },
+  {
+    "device": "sensor-a",
+    "case_id": "DB-05",
+    "subject_key": "synthetic-batch-08",
+    "request_id": "synthetic-batch-08-after-sensor-a",
+    "status": 403,
+    "body": "synthetic-device-block"
+  },
+  {
+    "device": "sensor-b",
+    "case_id": "DB-05",
+    "subject_key": "synthetic-batch-08",
+    "request_id": "synthetic-batch-08-after-sensor-b",
+    "status": 403,
+    "body": "synthetic-device-block"
+  },
+  {
+    "device": "sensor-a",
+    "case_id": "DB-05",
+    "subject_key": "synthetic-batch-09",
+    "request_id": "synthetic-batch-09-after-sensor-a",
+    "status": 403,
+    "body": "synthetic-device-block"
+  },
+  {
+    "device": "sensor-b",
+    "case_id": "DB-05",
+    "subject_key": "synthetic-batch-09",
+    "request_id": "synthetic-batch-09-after-sensor-b",
+    "status": 403,
+    "body": "synthetic-device-block"
+  },
+  {
+    "device": "sensor-a",
+    "case_id": "DB-10",
+    "subject_key": "synthetic-control",
+    "request_id": "synthetic-control-control-0",
+    "status": 200,
+    "body": "synthetic-origin-ok"
+  },
+  {
+    "device": "sensor-a",
+    "case_id": "DB-10",
+    "subject_key": "synthetic-control",
+    "request_id": "synthetic-control-control-1",
+    "status": 200,
+    "body": "synthetic-origin-ok"
+  },
+  {
+    "device": "sensor-a",
+    "case_id": "DB-10",
+    "subject_key": "synthetic-control",
+    "request_id": "synthetic-control-control-2",
+    "status": 200,
+    "body": "synthetic-origin-ok"
+  }
+]

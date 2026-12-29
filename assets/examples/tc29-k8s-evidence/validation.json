@@ -1,0 +1,297 @@
+{
+  "lab": "synthetic pod-loopback HTTP model, not a vendor device",
+  "runtime": "kubernetes",
+  "pod_name": "tc29-synthetic-evidence-lab-nfhm9",
+  "checks": [
+    {
+      "check": "normal trigger reaches origin",
+      "actual": 200,
+      "expected": 200,
+      "result": "PASS"
+    },
+    {
+      "check": "before application reaches origin",
+      "actual": 200,
+      "expected": 200,
+      "result": "PASS"
+    },
+    {
+      "check": "normal sensor-a blocked",
+      "actual": 403,
+      "expected": 403,
+      "result": "PASS"
+    },
+    {
+      "check": "normal sensor-b blocked",
+      "actual": 403,
+      "expected": 403,
+      "result": "PASS"
+    },
+    {
+      "check": "partial trigger reaches origin",
+      "actual": 200,
+      "expected": 200,
+      "result": "PASS"
+    },
+    {
+      "check": "partial sensor-a blocked",
+      "actual": 403,
+      "expected": 403,
+      "result": "PASS"
+    },
+    {
+      "check": "partial sensor-b still reaches origin",
+      "actual": 200,
+      "expected": 200,
+      "result": "PASS"
+    },
+    {
+      "check": "batch synthetic-batch-00 trigger",
+      "actual": 200,
+      "expected": 200,
+      "result": "PASS"
+    },
+    {
+      "check": "batch synthetic-batch-01 trigger",
+      "actual": 200,
+      "expected": 200,
+      "result": "PASS"
+    },
+    {
+      "check": "batch synthetic-batch-02 trigger",
+      "actual": 200,
+      "expected": 200,
+      "result": "PASS"
+    },
+    {
+      "check": "batch synthetic-batch-03 trigger",
+      "actual": 200,
+      "expected": 200,
+      "result": "PASS"
+    },
+    {
+      "check": "batch synthetic-batch-04 trigger",
+      "actual": 200,
+      "expected": 200,
+      "result": "PASS"
+    },
+    {
+      "check": "batch synthetic-batch-05 trigger",
+      "actual": 200,
+      "expected": 200,
+      "result": "PASS"
+    },
+    {
+      "check": "batch synthetic-batch-06 trigger",
+      "actual": 200,
+      "expected": 200,
+      "result": "PASS"
+    },
+    {
+      "check": "batch synthetic-batch-07 trigger",
+      "actual": 200,
+      "expected": 200,
+      "result": "PASS"
+    },
+    {
+      "check": "batch synthetic-batch-08 trigger",
+      "actual": 200,
+      "expected": 200,
+      "result": "PASS"
+    },
+    {
+      "check": "batch synthetic-batch-09 trigger",
+      "actual": 200,
+      "expected": 200,
+      "result": "PASS"
+    },
+    {
+      "check": "batch synthetic-batch-00 sensor-a blocked",
+      "actual": 403,
+      "expected": 403,
+      "result": "PASS"
+    },
+    {
+      "check": "batch synthetic-batch-00 sensor-b blocked",
+      "actual": 403,
+      "expected": 403,
+      "result": "PASS"
+    },
+    {
+      "check": "batch synthetic-batch-01 sensor-a blocked",
+      "actual": 403,
+      "expected": 403,
+      "result": "PASS"
+    },
+    {
+      "check": "batch synthetic-batch-01 sensor-b blocked",
+      "actual": 403,
+      "expected": 403,
+      "result": "PASS"
+    },
+    {
+      "check": "batch synthetic-batch-02 sensor-a blocked",
+      "actual": 403,
+      "expected": 403,
+      "result": "PASS"
+    },
+    {
+      "check": "batch synthetic-batch-02 sensor-b blocked",
+      "actual": 403,
+      "expected": 403,
+      "result": "PASS"
+    },
+    {
+      "check": "batch synthetic-batch-03 sensor-a blocked",
+      "actual": 403,
+      "expected": 403,
+      "result": "PASS"
+    },
+    {
+      "check": "batch synthetic-batch-03 sensor-b blocked",
+      "actual": 403,
+      "expected": 403,
+      "result": "PASS"
+    },
+    {
+      "check": "batch synthetic-batch-04 sensor-a blocked",
+      "actual": 403,
+      "expected": 403,
+      "result": "PASS"
+    },
+    {
+      "check": "batch synthetic-batch-04 sensor-b blocked",
+      "actual": 403,
+      "expected": 403,
+      "result": "PASS"
+    },
+    {
+      "check": "batch synthetic-batch-05 sensor-a blocked",
+      "actual": 403,
+      "expected": 403,
+      "result": "PASS"
+    },
+    {
+      "check": "batch synthetic-batch-05 sensor-b blocked",
+      "actual": 403,
+      "expected": 403,
+      "result": "PASS"
+    },
+    {
+      "check": "batch synthetic-batch-06 sensor-a blocked",
+      "actual": 403,
+      "expected": 403,
+      "result": "PASS"
+    },
+    {
+      "check": "batch synthetic-batch-06 sensor-b blocked",
+      "actual": 403,
+      "expected": 403,
+      "result": "PASS"
+    },
+    {
+      "check": "batch synthetic-batch-07 sensor-a blocked",
+      "actual": 403,
+      "expected": 403,
+      "result": "PASS"
+    },
+    {
+      "check": "batch synthetic-batch-07 sensor-b blocked",
+      "actual": 403,
+      "expected": 403,
+      "result": "PASS"
+    },
+    {
+      "check": "batch synthetic-batch-08 sensor-a blocked",
+      "actual": 403,
+      "expected": 403,
+      "result": "PASS"
+    },
+    {
+      "check": "batch synthetic-batch-08 sensor-b blocked",
+      "actual": 403,
+      "expected": 403,
+      "result": "PASS"
+    },
+    {
+      "check": "batch synthetic-batch-09 sensor-a blocked",
+      "actual": 403,
+      "expected": 403,
+      "result": "PASS"
+    },
+    {
+      "check": "batch synthetic-batch-09 sensor-b blocked",
+      "actual": 403,
+      "expected": 403,
+      "result": "PASS"
+    },
+    {
+      "check": "unaffected control 0",
+      "actual": 200,
+      "expected": 200,
+      "result": "PASS"
+    },
+    {
+      "check": "unaffected control 1",
+      "actual": 200,
+      "expected": 200,
+      "result": "PASS"
+    },
+    {
+      "check": "unaffected control 2",
+      "actual": 200,
+      "expected": 200,
+      "result": "PASS"
+    },
+    {
+      "check": "normal evidence complete",
+      "actual": "pass",
+      "expected": "pass",
+      "result": "PASS"
+    },
+    {
+      "check": "partial evidence inconclusive",
+      "actual": "inconclusive",
+      "expected": "inconclusive",
+      "result": "PASS"
+    },
+    {
+      "check": "partial missing device",
+      "actual": "sensor-b",
+      "expected": "sensor-b",
+      "result": "PASS"
+    },
+    {
+      "check": "batch has one job",
+      "actual": 3,
+      "expected": 3,
+      "result": "PASS"
+    },
+    {
+      "check": "batch has ten complete subjects",
+      "actual": 10,
+      "expected": 10,
+      "result": "PASS"
+    },
+    {
+      "check": "unaffected control has no enforcement claim",
+      "actual": "not-applicable",
+      "expected": "not-applicable",
+      "result": "PASS"
+    },
+    {
+      "check": "thirteen groups, twelve complete",
+      "actual": [
+        13,
+        12
+      ],
+      "expected": [
+        13,
+        12
+      ],
+      "result": "PASS"
+    }
+  ],
+  "passed": 47,
+  "failed": 0
+}

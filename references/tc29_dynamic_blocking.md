@@ -50,3 +50,5 @@ python3 scripts/analyze_tc29_enforcement.py --contract /tmp/tc29-input/contract.
 The generator supports six sizes and `normal`, `aggregate-wait`, `queue-stall`, `partial-device`, `existing-session`, `missing-action`, `clock-skew`, `duplicate`, `batch`, `individual`, and `unaffected-control` scenarios. These are **synthetic** records, not vendor performance measurements. See [TippingPoint notes](tc29_tippingpoint_notes.md) only when the actual path and product/version are confirmed.
 
 A synthetic [SOC handoff example](../assets/examples/tc29_soc_handoff.example.md) shows how to retain event IDs, denominators, and the observation window without implying a live enforcement measurement.
+
+The [Kubernetes synthetic HTTP lab](../assets/k8s-tc29-lab/README.md) also checks that real HTTP requests inside one Pod produce origin-arrival and request-specific block events that the analyzer can distinguish. Its [measured model result](tc29_k8s_validation.md) is **not** a real device timing result. Actual queue, policy deployment, expiry and traffic-path measurements still require an approved device-specific lab.

@@ -1,0 +1,1291 @@
+[
+  {
+    "case_id": "DB-01",
+    "subject_key": "synthetic-normal",
+    "cycle_id": "1",
+    "issues": [],
+    "stages": {
+      "T1": [
+        {
+          "event_id": "lab-event-1",
+          "timestamp": "2026-12-29T22:04:14.156208+00:00",
+          "device_id": null,
+          "job_id": null,
+          "request_id": null,
+          "evidence_source": "detector-log"
+        }
+      ],
+      "T2": [
+        {
+          "event_id": "lab-event-2",
+          "timestamp": "2026-12-29T22:04:14.156233+00:00",
+          "device_id": null,
+          "job_id": null,
+          "request_id": null,
+          "evidence_source": "detector-log"
+        }
+      ],
+      "T3": [
+        {
+          "event_id": "lab-event-5",
+          "timestamp": "2026-12-29T22:04:14.159975+00:00",
+          "device_id": null,
+          "job_id": "job-normal",
+          "request_id": null,
+          "evidence_source": "automation-log"
+        }
+      ],
+      "T4": [
+        {
+          "event_id": "lab-event-6",
+          "timestamp": "2026-12-29T22:04:14.159991+00:00",
+          "device_id": null,
+          "job_id": "job-normal",
+          "request_id": null,
+          "evidence_source": "manager-log"
+        }
+      ],
+      "T5": [
+        {
+          "event_id": "lab-event-7",
+          "timestamp": "2026-12-29T22:04:14.159996+00:00",
+          "device_id": null,
+          "job_id": "job-normal",
+          "request_id": null,
+          "evidence_source": "distribution-log"
+        }
+      ],
+      "T6": [
+        {
+          "event_id": "lab-event-8",
+          "timestamp": "2026-12-29T22:04:14.160001+00:00",
+          "device_id": "sensor-a",
+          "job_id": "job-normal",
+          "request_id": null,
+          "evidence_source": "device-state"
+        },
+        {
+          "event_id": "lab-event-9",
+          "timestamp": "2026-12-29T22:04:14.160006+00:00",
+          "device_id": "sensor-b",
+          "job_id": "job-normal",
+          "request_id": null,
+          "evidence_source": "device-state"
+        }
+      ],
+      "T7": [
+        {
+          "event_id": "lab-event-3",
+          "timestamp": "2026-12-29T22:04:14.157432+00:00",
+          "device_id": "sensor-a",
+          "job_id": null,
+          "request_id": "synthetic-normal-trigger",
+          "evidence_source": "origin-log"
+        },
+        {
+          "event_id": "lab-event-4",
+          "timestamp": "2026-12-29T22:04:14.159550+00:00",
+          "device_id": "sensor-a",
+          "job_id": null,
+          "request_id": "synthetic-normal-before",
+          "evidence_source": "origin-log"
+        }
+      ],
+      "T8": [
+        {
+          "event_id": "lab-event-10",
+          "timestamp": "2026-12-29T22:04:14.160561+00:00",
+          "device_id": "sensor-a",
+          "job_id": null,
+          "request_id": "synthetic-normal-after-sensor-a",
+          "evidence_source": "device-log"
+        },
+        {
+          "event_id": "lab-event-11",
+          "timestamp": "2026-12-29T22:04:14.161409+00:00",
+          "device_id": "sensor-b",
+          "job_id": null,
+          "request_id": "synthetic-normal-after-sensor-b",
+          "evidence_source": "device-log"
+        }
+      ]
+    }
+  },
+  {
+    "case_id": "DB-05",
+    "subject_key": "synthetic-batch-00",
+    "cycle_id": "1",
+    "issues": [],
+    "stages": {
+      "T1": [
+        {
+          "event_id": "lab-event-21",
+          "timestamp": "2026-12-29T22:04:14.165845+00:00",
+          "device_id": null,
+          "job_id": null,
+          "request_id": null,
+          "evidence_source": "detector-log"
+        }
+      ],
+      "T2": [
+        {
+          "event_id": "lab-event-22",
+          "timestamp": "2026-12-29T22:04:14.165855+00:00",
+          "device_id": null,
+          "job_id": null,
+          "request_id": null,
+          "evidence_source": "detector-log"
+        }
+      ],
+      "T3": [
+        {
+          "event_id": "lab-event-51",
+          "timestamp": "2026-12-29T22:04:14.181284+00:00",
+          "device_id": null,
+          "job_id": "job-batch",
+          "request_id": null,
+          "evidence_source": "automation-log"
+        }
+      ],
+      "T4": [
+        {
+          "event_id": "lab-event-52",
+          "timestamp": "2026-12-29T22:04:14.181294+00:00",
+          "device_id": null,
+          "job_id": "job-batch",
+          "request_id": null,
+          "evidence_source": "manager-log"
+        }
+      ],
+      "T5": [
+        {
+          "event_id": "lab-event-53",
+          "timestamp": "2026-12-29T22:04:14.181299+00:00",
+          "device_id": null,
+          "job_id": "job-batch",
+          "request_id": null,
+          "evidence_source": "distribution-log"
+        }
+      ],
+      "T6": [
+        {
+          "event_id": "lab-event-54",
+          "timestamp": "2026-12-29T22:04:14.181305+00:00",
+          "device_id": "sensor-a",
+          "job_id": "job-batch",
+          "request_id": null,
+          "evidence_source": "device-state"
+        },
+        {
+          "event_id": "lab-event-55",
+          "timestamp": "2026-12-29T22:04:14.181310+00:00",
+          "device_id": "sensor-b",
+          "job_id": "job-batch",
+          "request_id": null,
+          "evidence_source": "device-state"
+        }
+      ],
+      "T7": [
+        {
+          "event_id": "lab-event-23",
+          "timestamp": "2026-12-29T22:04:14.166497+00:00",
+          "device_id": "sensor-a",
+          "job_id": null,
+          "request_id": "synthetic-batch-00-trigger",
+          "evidence_source": "origin-log"
+        }
+      ],
+      "T8": [
+        {
+          "event_id": "lab-event-101",
+          "timestamp": "2026-12-29T22:04:14.181967+00:00",
+          "device_id": "sensor-a",
+          "job_id": null,
+          "request_id": "synthetic-batch-00-after-sensor-a",
+          "evidence_source": "device-log"
+        },
+        {
+          "event_id": "lab-event-102",
+          "timestamp": "2026-12-29T22:04:14.182698+00:00",
+          "device_id": "sensor-b",
+          "job_id": null,
+          "request_id": "synthetic-batch-00-after-sensor-b",
+          "evidence_source": "device-log"
+        }
+      ]
+    }
+  },
+  {
+    "case_id": "DB-05",
+    "subject_key": "synthetic-batch-01",
+    "cycle_id": "1",
+    "issues": [],
+    "stages": {
+      "T1": [
+        {
+          "event_id": "lab-event-24",
+          "timestamp": "2026-12-29T22:04:14.167281+00:00",
+          "device_id": null,
+          "job_id": null,
+          "request_id": null,
+          "evidence_source": "detector-log"
+        }
+      ],
+      "T2": [
+        {
+          "event_id": "lab-event-25",
+          "timestamp": "2026-12-29T22:04:14.167291+00:00",
+          "device_id": null,
+          "job_id": null,
+          "request_id": null,
+          "evidence_source": "detector-log"
+        }
+      ],
+      "T3": [
+        {
+          "event_id": "lab-event-56",
+          "timestamp": "2026-12-29T22:04:14.181313+00:00",
+          "device_id": null,
+          "job_id": "job-batch",
+          "request_id": null,
+          "evidence_source": "automation-log"
+        }
+      ],
+      "T4": [
+        {
+          "event_id": "lab-event-57",
+          "timestamp": "2026-12-29T22:04:14.181317+00:00",
+          "device_id": null,
+          "job_id": "job-batch",
+          "request_id": null,
+          "evidence_source": "manager-log"
+        }
+      ],
+      "T5": [
+        {
+          "event_id": "lab-event-58",
+          "timestamp": "2026-12-29T22:04:14.181321+00:00",
+          "device_id": null,
+          "job_id": "job-batch",
+          "request_id": null,
+          "evidence_source": "distribution-log"
+        }
+      ],
+      "T6": [
+        {
+          "event_id": "lab-event-59",
+          "timestamp": "2026-12-29T22:04:14.181325+00:00",
+          "device_id": "sensor-a",
+          "job_id": "job-batch",
+          "request_id": null,
+          "evidence_source": "device-state"
+        },
+        {
+          "event_id": "lab-event-60",
+          "timestamp": "2026-12-29T22:04:14.181329+00:00",
+          "device_id": "sensor-b",
+          "job_id": "job-batch",
+          "request_id": null,
+          "evidence_source": "device-state"
+        }
+      ],
+      "T7": [
+        {
+          "event_id": "lab-event-26",
+          "timestamp": "2026-12-29T22:04:14.167991+00:00",
+          "device_id": "sensor-a",
+          "job_id": null,
+          "request_id": "synthetic-batch-01-trigger",
+          "evidence_source": "origin-log"
+        }
+      ],
+      "T8": [
+        {
+          "event_id": "lab-event-103",
+          "timestamp": "2026-12-29T22:04:14.183352+00:00",
+          "device_id": "sensor-a",
+          "job_id": null,
+          "request_id": "synthetic-batch-01-after-sensor-a",
+          "evidence_source": "device-log"
+        },
+        {
+          "event_id": "lab-event-104",
+          "timestamp": "2026-12-29T22:04:14.183919+00:00",
+          "device_id": "sensor-b",
+          "job_id": null,
+          "request_id": "synthetic-batch-01-after-sensor-b",
+          "evidence_source": "device-log"
+        }
+      ]
+    }
+  },
+  {
+    "case_id": "DB-05",
+    "subject_key": "synthetic-batch-02",
+    "cycle_id": "1",
+    "issues": [],
+    "stages": {
+      "T1": [
+        {
+          "event_id": "lab-event-27",
+          "timestamp": "2026-12-29T22:04:14.168845+00:00",
+          "device_id": null,
+          "job_id": null,
+          "request_id": null,
+          "evidence_source": "detector-log"
+        }
+      ],
+      "T2": [
+        {
+          "event_id": "lab-event-28",
+          "timestamp": "2026-12-29T22:04:14.168856+00:00",
+          "device_id": null,
+          "job_id": null,
+          "request_id": null,
+          "evidence_source": "detector-log"
+        }
+      ],
+      "T3": [
+        {
+          "event_id": "lab-event-61",
+          "timestamp": "2026-12-29T22:04:14.181332+00:00",
+          "device_id": null,
+          "job_id": "job-batch",
+          "request_id": null,
+          "evidence_source": "automation-log"
+        }
+      ],
+      "T4": [
+        {
+          "event_id": "lab-event-62",
+          "timestamp": "2026-12-29T22:04:14.181336+00:00",
+          "device_id": null,
+          "job_id": "job-batch",
+          "request_id": null,
+          "evidence_source": "manager-log"
+        }
+      ],
+      "T5": [
+        {
+          "event_id": "lab-event-63",
+          "timestamp": "2026-12-29T22:04:14.181340+00:00",
+          "device_id": null,
+          "job_id": "job-batch",
+          "request_id": null,
+          "evidence_source": "distribution-log"
+        }
+      ],
+      "T6": [
+        {
+          "event_id": "lab-event-64",
+          "timestamp": "2026-12-29T22:04:14.181344+00:00",
+          "device_id": "sensor-a",
+          "job_id": "job-batch",
+          "request_id": null,
+          "evidence_source": "device-state"
+        },
+        {
+          "event_id": "lab-event-65",
+          "timestamp": "2026-12-29T22:04:14.181347+00:00",
+          "device_id": "sensor-b",
+          "job_id": "job-batch",
+          "request_id": null,
+          "evidence_source": "device-state"
+        }
+      ],
+      "T7": [
+        {
+          "event_id": "lab-event-29",
+          "timestamp": "2026-12-29T22:04:14.169448+00:00",
+          "device_id": "sensor-a",
+          "job_id": null,
+          "request_id": "synthetic-batch-02-trigger",
+          "evidence_source": "origin-log"
+        }
+      ],
+      "T8": [
+        {
+          "event_id": "lab-event-105",
+          "timestamp": "2026-12-29T22:04:14.184431+00:00",
+          "device_id": "sensor-a",
+          "job_id": null,
+          "request_id": "synthetic-batch-02-after-sensor-a",
+          "evidence_source": "device-log"
+        },
+        {
+          "event_id": "lab-event-106",
+          "timestamp": "2026-12-29T22:04:14.185011+00:00",
+          "device_id": "sensor-b",
+          "job_id": null,
+          "request_id": "synthetic-batch-02-after-sensor-b",
+          "evidence_source": "device-log"
+        }
+      ]
+    }
+  },
+  {
+    "case_id": "DB-05",
+    "subject_key": "synthetic-batch-03",
+    "cycle_id": "1",
+    "issues": [],
+    "stages": {
+      "T1": [
+        {
+          "event_id": "lab-event-30",
+          "timestamp": "2026-12-29T22:04:14.170214+00:00",
+          "device_id": null,
+          "job_id": null,
+          "request_id": null,
+          "evidence_source": "detector-log"
+        }
+      ],
+      "T2": [
+        {
+          "event_id": "lab-event-31",
+          "timestamp": "2026-12-29T22:04:14.170225+00:00",
+          "device_id": null,
+          "job_id": null,
+          "request_id": null,
+          "evidence_source": "detector-log"
+        }
+      ],
+      "T3": [
+        {
+          "event_id": "lab-event-66",
+          "timestamp": "2026-12-29T22:04:14.181352+00:00",
+          "device_id": null,
+          "job_id": "job-batch",
+          "request_id": null,
+          "evidence_source": "automation-log"
+        }
+      ],
+      "T4": [
+        {
+          "event_id": "lab-event-67",
+          "timestamp": "2026-12-29T22:04:14.181356+00:00",
+          "device_id": null,
+          "job_id": "job-batch",
+          "request_id": null,
+          "evidence_source": "manager-log"
+        }
+      ],
+      "T5": [
+        {
+          "event_id": "lab-event-68",
+          "timestamp": "2026-12-29T22:04:14.181360+00:00",
+          "device_id": null,
+          "job_id": "job-batch",
+          "request_id": null,
+          "evidence_source": "distribution-log"
+        }
+      ],
+      "T6": [
+        {
+          "event_id": "lab-event-69",
+          "timestamp": "2026-12-29T22:04:14.181364+00:00",
+          "device_id": "sensor-a",
+          "job_id": "job-batch",
+          "request_id": null,
+          "evidence_source": "device-state"
+        },
+        {
+          "event_id": "lab-event-70",
+          "timestamp": "2026-12-29T22:04:14.181368+00:00",
+          "device_id": "sensor-b",
+          "job_id": "job-batch",
+          "request_id": null,
+          "evidence_source": "device-state"
+        }
+      ],
+      "T7": [
+        {
+          "event_id": "lab-event-32",
+          "timestamp": "2026-12-29T22:04:14.170765+00:00",
+          "device_id": "sensor-a",
+          "job_id": null,
+          "request_id": "synthetic-batch-03-trigger",
+          "evidence_source": "origin-log"
+        }
+      ],
+      "T8": [
+        {
+          "event_id": "lab-event-107",
+          "timestamp": "2026-12-29T22:04:14.185576+00:00",
+          "device_id": "sensor-a",
+          "job_id": null,
+          "request_id": "synthetic-batch-03-after-sensor-a",
+          "evidence_source": "device-log"
+        },
+        {
+          "event_id": "lab-event-108",
+          "timestamp": "2026-12-29T22:04:14.186105+00:00",
+          "device_id": "sensor-b",
+          "job_id": null,
+          "request_id": "synthetic-batch-03-after-sensor-b",
+          "evidence_source": "device-log"
+        }
+      ]
+    }
+  },
+  {
+    "case_id": "DB-05",
+    "subject_key": "synthetic-batch-04",
+    "cycle_id": "1",
+    "issues": [],
+    "stages": {
+      "T1": [
+        {
+          "event_id": "lab-event-33",
+          "timestamp": "2026-12-29T22:04:14.171635+00:00",
+          "device_id": null,
+          "job_id": null,
+          "request_id": null,
+          "evidence_source": "detector-log"
+        }
+      ],
+      "T2": [
+        {
+          "event_id": "lab-event-34",
+          "timestamp": "2026-12-29T22:04:14.171644+00:00",
+          "device_id": null,
+          "job_id": null,
+          "request_id": null,
+          "evidence_source": "detector-log"
+        }
+      ],
+      "T3": [
+        {
+          "event_id": "lab-event-71",
+          "timestamp": "2026-12-29T22:04:14.181371+00:00",
+          "device_id": null,
+          "job_id": "job-batch",
+          "request_id": null,
+          "evidence_source": "automation-log"
+        }
+      ],
+      "T4": [
+        {
+          "event_id": "lab-event-72",
+          "timestamp": "2026-12-29T22:04:14.181375+00:00",
+          "device_id": null,
+          "job_id": "job-batch",
+          "request_id": null,
+          "evidence_source": "manager-log"
+        }
+      ],
+      "T5": [
+        {
+          "event_id": "lab-event-73",
+          "timestamp": "2026-12-29T22:04:14.181379+00:00",
+          "device_id": null,
+          "job_id": "job-batch",
+          "request_id": null,
+          "evidence_source": "distribution-log"
+        }
+      ],
+      "T6": [
+        {
+          "event_id": "lab-event-74",
+          "timestamp": "2026-12-29T22:04:14.181383+00:00",
+          "device_id": "sensor-a",
+          "job_id": "job-batch",
+          "request_id": null,
+          "evidence_source": "device-state"
+        },
+        {
+          "event_id": "lab-event-75",
+          "timestamp": "2026-12-29T22:04:14.181387+00:00",
+          "device_id": "sensor-b",
+          "job_id": "job-batch",
+          "request_id": null,
+          "evidence_source": "device-state"
+        }
+      ],
+      "T7": [
+        {
+          "event_id": "lab-event-35",
+          "timestamp": "2026-12-29T22:04:14.172382+00:00",
+          "device_id": "sensor-a",
+          "job_id": null,
+          "request_id": "synthetic-batch-04-trigger",
+          "evidence_source": "origin-log"
+        }
+      ],
+      "T8": [
+        {
+          "event_id": "lab-event-109",
+          "timestamp": "2026-12-29T22:04:14.186617+00:00",
+          "device_id": "sensor-a",
+          "job_id": null,
+          "request_id": "synthetic-batch-04-after-sensor-a",
+          "evidence_source": "device-log"
+        },
+        {
+          "event_id": "lab-event-110",
+          "timestamp": "2026-12-29T22:04:14.187165+00:00",
+          "device_id": "sensor-b",
+          "job_id": null,
+          "request_id": "synthetic-batch-04-after-sensor-b",
+          "evidence_source": "device-log"
+        }
+      ]
+    }
+  },
+  {
+    "case_id": "DB-05",
+    "subject_key": "synthetic-batch-05",
+    "cycle_id": "1",
+    "issues": [],
+    "stages": {
+      "T1": [
+        {
+          "event_id": "lab-event-36",
+          "timestamp": "2026-12-29T22:04:14.173303+00:00",
+          "device_id": null,
+          "job_id": null,
+          "request_id": null,
+          "evidence_source": "detector-log"
+        }
+      ],
+      "T2": [
+        {
+          "event_id": "lab-event-37",
+          "timestamp": "2026-12-29T22:04:14.173313+00:00",
+          "device_id": null,
+          "job_id": null,
+          "request_id": null,
+          "evidence_source": "detector-log"
+        }
+      ],
+      "T3": [
+        {
+          "event_id": "lab-event-76",
+          "timestamp": "2026-12-29T22:04:14.181390+00:00",
+          "device_id": null,
+          "job_id": "job-batch",
+          "request_id": null,
+          "evidence_source": "automation-log"
+        }
+      ],
+      "T4": [
+        {
+          "event_id": "lab-event-77",
+          "timestamp": "2026-12-29T22:04:14.181394+00:00",
+          "device_id": null,
+          "job_id": "job-batch",
+          "request_id": null,
+          "evidence_source": "manager-log"
+        }
+      ],
+      "T5": [
+        {
+          "event_id": "lab-event-78",
+          "timestamp": "2026-12-29T22:04:14.181398+00:00",
+          "device_id": null,
+          "job_id": "job-batch",
+          "request_id": null,
+          "evidence_source": "distribution-log"
+        }
+      ],
+      "T6": [
+        {
+          "event_id": "lab-event-79",
+          "timestamp": "2026-12-29T22:04:14.181402+00:00",
+          "device_id": "sensor-a",
+          "job_id": "job-batch",
+          "request_id": null,
+          "evidence_source": "device-state"
+        },
+        {
+          "event_id": "lab-event-80",
+          "timestamp": "2026-12-29T22:04:14.181406+00:00",
+          "device_id": "sensor-b",
+          "job_id": "job-batch",
+          "request_id": null,
+          "evidence_source": "device-state"
+        }
+      ],
+      "T7": [
+        {
+          "event_id": "lab-event-38",
+          "timestamp": "2026-12-29T22:04:14.173884+00:00",
+          "device_id": "sensor-a",
+          "job_id": null,
+          "request_id": "synthetic-batch-05-trigger",
+          "evidence_source": "origin-log"
+        }
+      ],
+      "T8": [
+        {
+          "event_id": "lab-event-111",
+          "timestamp": "2026-12-29T22:04:14.187788+00:00",
+          "device_id": "sensor-a",
+          "job_id": null,
+          "request_id": "synthetic-batch-05-after-sensor-a",
+          "evidence_source": "device-log"
+        },
+        {
+          "event_id": "lab-event-112",
+          "timestamp": "2026-12-29T22:04:14.188324+00:00",
+          "device_id": "sensor-b",
+          "job_id": null,
+          "request_id": "synthetic-batch-05-after-sensor-b",
+          "evidence_source": "device-log"
+        }
+      ]
+    }
+  },
+  {
+    "case_id": "DB-05",
+    "subject_key": "synthetic-batch-06",
+    "cycle_id": "1",
+    "issues": [],
+    "stages": {
+      "T1": [
+        {
+          "event_id": "lab-event-39",
+          "timestamp": "2026-12-29T22:04:14.174693+00:00",
+          "device_id": null,
+          "job_id": null,
+          "request_id": null,
+          "evidence_source": "detector-log"
+        }
+      ],
+      "T2": [
+        {
+          "event_id": "lab-event-40",
+          "timestamp": "2026-12-29T22:04:14.174703+00:00",
+          "device_id": null,
+          "job_id": null,
+          "request_id": null,
+          "evidence_source": "detector-log"
+        }
+      ],
+      "T3": [
+        {
+          "event_id": "lab-event-81",
+          "timestamp": "2026-12-29T22:04:14.181410+00:00",
+          "device_id": null,
+          "job_id": "job-batch",
+          "request_id": null,
+          "evidence_source": "automation-log"
+        }
+      ],
+      "T4": [
+        {
+          "event_id": "lab-event-82",
+          "timestamp": "2026-12-29T22:04:14.181414+00:00",
+          "device_id": null,
+          "job_id": "job-batch",
+          "request_id": null,
+          "evidence_source": "manager-log"
+        }
+      ],
+      "T5": [
+        {
+          "event_id": "lab-event-83",
+          "timestamp": "2026-12-29T22:04:14.181418+00:00",
+          "device_id": null,
+          "job_id": "job-batch",
+          "request_id": null,
+          "evidence_source": "distribution-log"
+        }
+      ],
+      "T6": [
+        {
+          "event_id": "lab-event-84",
+          "timestamp": "2026-12-29T22:04:14.181421+00:00",
+          "device_id": "sensor-a",
+          "job_id": "job-batch",
+          "request_id": null,
+          "evidence_source": "device-state"
+        },
+        {
+          "event_id": "lab-event-85",
+          "timestamp": "2026-12-29T22:04:14.181425+00:00",
+          "device_id": "sensor-b",
+          "job_id": "job-batch",
+          "request_id": null,
+          "evidence_source": "device-state"
+        }
+      ],
+      "T7": [
+        {
+          "event_id": "lab-event-41",
+          "timestamp": "2026-12-29T22:04:14.175395+00:00",
+          "device_id": "sensor-a",
+          "job_id": null,
+          "request_id": "synthetic-batch-06-trigger",
+          "evidence_source": "origin-log"
+        }
+      ],
+      "T8": [
+        {
+          "event_id": "lab-event-113",
+          "timestamp": "2026-12-29T22:04:14.189029+00:00",
+          "device_id": "sensor-a",
+          "job_id": null,
+          "request_id": "synthetic-batch-06-after-sensor-a",
+          "evidence_source": "device-log"
+        },
+        {
+          "event_id": "lab-event-114",
+          "timestamp": "2026-12-29T22:04:14.189674+00:00",
+          "device_id": "sensor-b",
+          "job_id": null,
+          "request_id": "synthetic-batch-06-after-sensor-b",
+          "evidence_source": "device-log"
+        }
+      ]
+    }
+  },
+  {
+    "case_id": "DB-05",
+    "subject_key": "synthetic-batch-07",
+    "cycle_id": "1",
+    "issues": [],
+    "stages": {
+      "T1": [
+        {
+          "event_id": "lab-event-42",
+          "timestamp": "2026-12-29T22:04:14.176370+00:00",
+          "device_id": null,
+          "job_id": null,
+          "request_id": null,
+          "evidence_source": "detector-log"
+        }
+      ],
+      "T2": [
+        {
+          "event_id": "lab-event-43",
+          "timestamp": "2026-12-29T22:04:14.176385+00:00",
+          "device_id": null,
+          "job_id": null,
+          "request_id": null,
+          "evidence_source": "detector-log"
+        }
+      ],
+      "T3": [
+        {
+          "event_id": "lab-event-86",
+          "timestamp": "2026-12-29T22:04:14.181429+00:00",
+          "device_id": null,
+          "job_id": "job-batch",
+          "request_id": null,
+          "evidence_source": "automation-log"
+        }
+      ],
+      "T4": [
+        {
+          "event_id": "lab-event-87",
+          "timestamp": "2026-12-29T22:04:14.181432+00:00",
+          "device_id": null,
+          "job_id": "job-batch",
+          "request_id": null,
+          "evidence_source": "manager-log"
+        }
+      ],
+      "T5": [
+        {
+          "event_id": "lab-event-88",
+          "timestamp": "2026-12-29T22:04:14.181436+00:00",
+          "device_id": null,
+          "job_id": "job-batch",
+          "request_id": null,
+          "evidence_source": "distribution-log"
+        }
+      ],
+      "T6": [
+        {
+          "event_id": "lab-event-89",
+          "timestamp": "2026-12-29T22:04:14.181440+00:00",
+          "device_id": "sensor-a",
+          "job_id": "job-batch",
+          "request_id": null,
+          "evidence_source": "device-state"
+        },
+        {
+          "event_id": "lab-event-90",
+          "timestamp": "2026-12-29T22:04:14.181444+00:00",
+          "device_id": "sensor-b",
+          "job_id": "job-batch",
+          "request_id": null,
+          "evidence_source": "device-state"
+        }
+      ],
+      "T7": [
+        {
+          "event_id": "lab-event-44",
+          "timestamp": "2026-12-29T22:04:14.177352+00:00",
+          "device_id": "sensor-a",
+          "job_id": null,
+          "request_id": "synthetic-batch-07-trigger",
+          "evidence_source": "origin-log"
+        }
+      ],
+      "T8": [
+        {
+          "event_id": "lab-event-115",
+          "timestamp": "2026-12-29T22:04:14.190257+00:00",
+          "device_id": "sensor-a",
+          "job_id": null,
+          "request_id": "synthetic-batch-07-after-sensor-a",
+          "evidence_source": "device-log"
+        },
+        {
+          "event_id": "lab-event-116",
+          "timestamp": "2026-12-29T22:04:14.191007+00:00",
+          "device_id": "sensor-b",
+          "job_id": null,
+          "request_id": "synthetic-batch-07-after-sensor-b",
+          "evidence_source": "device-log"
+        }
+      ]
+    }
+  },
+  {
+    "case_id": "DB-05",
+    "subject_key": "synthetic-batch-08",
+    "cycle_id": "1",
+    "issues": [],
+    "stages": {
+      "T1": [
+        {
+          "event_id": "lab-event-45",
+          "timestamp": "2026-12-29T22:04:14.178360+00:00",
+          "device_id": null,
+          "job_id": null,
+          "request_id": null,
+          "evidence_source": "detector-log"
+        }
+      ],
+      "T2": [
+        {
+          "event_id": "lab-event-46",
+          "timestamp": "2026-12-29T22:04:14.178371+00:00",
+          "device_id": null,
+          "job_id": null,
+          "request_id": null,
+          "evidence_source": "detector-log"
+        }
+      ],
+      "T3": [
+        {
+          "event_id": "lab-event-91",
+          "timestamp": "2026-12-29T22:04:14.181447+00:00",
+          "device_id": null,
+          "job_id": "job-batch",
+          "request_id": null,
+          "evidence_source": "automation-log"
+        }
+      ],
+      "T4": [
+        {
+          "event_id": "lab-event-92",
+          "timestamp": "2026-12-29T22:04:14.181451+00:00",
+          "device_id": null,
+          "job_id": "job-batch",
+          "request_id": null,
+          "evidence_source": "manager-log"
+        }
+      ],
+      "T5": [
+        {
+          "event_id": "lab-event-93",
+          "timestamp": "2026-12-29T22:04:14.181455+00:00",
+          "device_id": null,
+          "job_id": "job-batch",
+          "request_id": null,
+          "evidence_source": "distribution-log"
+        }
+      ],
+      "T6": [
+        {
+          "event_id": "lab-event-94",
+          "timestamp": "2026-12-29T22:04:14.181459+00:00",
+          "device_id": "sensor-a",
+          "job_id": "job-batch",
+          "request_id": null,
+          "evidence_source": "device-state"
+        },
+        {
+          "event_id": "lab-event-95",
+          "timestamp": "2026-12-29T22:04:14.181463+00:00",
+          "device_id": "sensor-b",
+          "job_id": "job-batch",
+          "request_id": null,
+          "evidence_source": "device-state"
+        }
+      ],
+      "T7": [
+        {
+          "event_id": "lab-event-47",
+          "timestamp": "2026-12-29T22:04:14.179102+00:00",
+          "device_id": "sensor-a",
+          "job_id": null,
+          "request_id": "synthetic-batch-08-trigger",
+          "evidence_source": "origin-log"
+        }
+      ],
+      "T8": [
+        {
+          "event_id": "lab-event-117",
+          "timestamp": "2026-12-29T22:04:14.191809+00:00",
+          "device_id": "sensor-a",
+          "job_id": null,
+          "request_id": "synthetic-batch-08-after-sensor-a",
+          "evidence_source": "device-log"
+        },
+        {
+          "event_id": "lab-event-118",
+          "timestamp": "2026-12-29T22:04:14.192504+00:00",
+          "device_id": "sensor-b",
+          "job_id": null,
+          "request_id": "synthetic-batch-08-after-sensor-b",
+          "evidence_source": "device-log"
+        }
+      ]
+    }
+  },
+  {
+    "case_id": "DB-05",
+    "subject_key": "synthetic-batch-09",
+    "cycle_id": "1",
+    "issues": [],
+    "stages": {
+      "T1": [
+        {
+          "event_id": "lab-event-48",
+          "timestamp": "2026-12-29T22:04:14.180071+00:00",
+          "device_id": null,
+          "job_id": null,
+          "request_id": null,
+          "evidence_source": "detector-log"
+        }
+      ],
+      "T2": [
+        {
+          "event_id": "lab-event-49",
+          "timestamp": "2026-12-29T22:04:14.180080+00:00",
+          "device_id": null,
+          "job_id": null,
+          "request_id": null,
+          "evidence_source": "detector-log"
+        }
+      ],
+      "T3": [
+        {
+          "event_id": "lab-event-96",
+          "timestamp": "2026-12-29T22:04:14.181466+00:00",
+          "device_id": null,
+          "job_id": "job-batch",
+          "request_id": null,
+          "evidence_source": "automation-log"
+        }
+      ],
+      "T4": [
+        {
+          "event_id": "lab-event-97",
+          "timestamp": "2026-12-29T22:04:14.181469+00:00",
+          "device_id": null,
+          "job_id": "job-batch",
+          "request_id": null,
+          "evidence_source": "manager-log"
+        }
+      ],
+      "T5": [
+        {
+          "event_id": "lab-event-98",
+          "timestamp": "2026-12-29T22:04:14.181473+00:00",
+          "device_id": null,
+          "job_id": "job-batch",
+          "request_id": null,
+          "evidence_source": "distribution-log"
+        }
+      ],
+      "T6": [
+        {
+          "event_id": "lab-event-99",
+          "timestamp": "2026-12-29T22:04:14.181478+00:00",
+          "device_id": "sensor-a",
+          "job_id": "job-batch",
+          "request_id": null,
+          "evidence_source": "device-state"
+        },
+        {
+          "event_id": "lab-event-100",
+          "timestamp": "2026-12-29T22:04:14.181494+00:00",
+          "device_id": "sensor-b",
+          "job_id": "job-batch",
+          "request_id": null,
+          "evidence_source": "device-state"
+        }
+      ],
+      "T7": [
+        {
+          "event_id": "lab-event-50",
+          "timestamp": "2026-12-29T22:04:14.180785+00:00",
+          "device_id": "sensor-a",
+          "job_id": null,
+          "request_id": "synthetic-batch-09-trigger",
+          "evidence_source": "origin-log"
+        }
+      ],
+      "T8": [
+        {
+          "event_id": "lab-event-119",
+          "timestamp": "2026-12-29T22:04:14.193132+00:00",
+          "device_id": "sensor-a",
+          "job_id": null,
+          "request_id": "synthetic-batch-09-after-sensor-a",
+          "evidence_source": "device-log"
+        },
+        {
+          "event_id": "lab-event-120",
+          "timestamp": "2026-12-29T22:04:14.193933+00:00",
+          "device_id": "sensor-b",
+          "job_id": null,
+          "request_id": "synthetic-batch-09-after-sensor-b",
+          "evidence_source": "device-log"
+        }
+      ]
+    }
+  },
+  {
+    "case_id": "DB-07",
+    "subject_key": "synthetic-partial",
+    "cycle_id": "1",
+    "issues": [],
+    "stages": {
+      "T1": [
+        {
+          "event_id": "lab-event-12",
+          "timestamp": "2026-12-29T22:04:14.162086+00:00",
+          "device_id": null,
+          "job_id": null,
+          "request_id": null,
+          "evidence_source": "detector-log"
+        }
+      ],
+      "T2": [
+        {
+          "event_id": "lab-event-13",
+          "timestamp": "2026-12-29T22:04:14.162097+00:00",
+          "device_id": null,
+          "job_id": null,
+          "request_id": null,
+          "evidence_source": "detector-log"
+        }
+      ],
+      "T3": [
+        {
+          "event_id": "lab-event-15",
+          "timestamp": "2026-12-29T22:04:14.163245+00:00",
+          "device_id": null,
+          "job_id": "job-partial",
+          "request_id": null,
+          "evidence_source": "automation-log"
+        }
+      ],
+      "T4": [
+        {
+          "event_id": "lab-event-16",
+          "timestamp": "2026-12-29T22:04:14.163255+00:00",
+          "device_id": null,
+          "job_id": "job-partial",
+          "request_id": null,
+          "evidence_source": "manager-log"
+        }
+      ],
+      "T5": [
+        {
+          "event_id": "lab-event-17",
+          "timestamp": "2026-12-29T22:04:14.163259+00:00",
+          "device_id": null,
+          "job_id": "job-partial",
+          "request_id": null,
+          "evidence_source": "distribution-log"
+        }
+      ],
+      "T6": [
+        {
+          "event_id": "lab-event-18",
+          "timestamp": "2026-12-29T22:04:14.163263+00:00",
+          "device_id": "sensor-a",
+          "job_id": "job-partial",
+          "request_id": null,
+          "evidence_source": "device-state"
+        }
+      ],
+      "T7": [
+        {
+          "event_id": "lab-event-14",
+          "timestamp": "2026-12-29T22:04:14.162927+00:00",
+          "device_id": "sensor-a",
+          "job_id": null,
+          "request_id": "synthetic-partial-trigger",
+          "evidence_source": "origin-log"
+        },
+        {
+          "event_id": "lab-event-20",
+          "timestamp": "2026-12-29T22:04:14.165094+00:00",
+          "device_id": "sensor-b",
+          "job_id": null,
+          "request_id": "synthetic-partial-after-b",
+          "evidence_source": "origin-log"
+        }
+      ],
+      "T8": [
+        {
+          "event_id": "lab-event-19",
+          "timestamp": "2026-12-29T22:04:14.163726+00:00",
+          "device_id": "sensor-a",
+          "job_id": null,
+          "request_id": "synthetic-partial-after-a",
+          "evidence_source": "device-log"
+        }
+      ]
+    }
+  },
+  {
+    "case_id": "DB-10",
+    "subject_key": "synthetic-control",
+    "cycle_id": "1",
+    "issues": [],
+    "stages": {
+      "T1": [],
+      "T2": [],
+      "T3": [],
+      "T4": [],
+      "T5": [],
+      "T6": [],
+      "T7": [
+        {
+          "event_id": "lab-event-121",
+          "timestamp": "2026-12-29T22:04:14.195621+00:00",
+          "device_id": "sensor-a",
+          "job_id": null,
+          "request_id": "synthetic-control-control-0",
+          "evidence_source": "origin-log"
+        },
+        {
+          "event_id": "lab-event-122",
+          "timestamp": "2026-12-29T22:04:14.197234+00:00",
+          "device_id": "sensor-a",
+          "job_id": null,
+          "request_id": "synthetic-control-control-1",
+          "evidence_source": "origin-log"
+        },
+        {
+          "event_id": "lab-event-123",
+          "timestamp": "2026-12-29T22:04:14.198731+00:00",
+          "device_id": "sensor-a",
+          "job_id": null,
+          "request_id": "synthetic-control-control-2",
+          "evidence_source": "origin-log"
+        }
+      ],
+      "T8": []
+    }
+  }
+]

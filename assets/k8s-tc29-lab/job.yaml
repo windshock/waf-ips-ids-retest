@@ -1,0 +1,33 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: tc29-synthetic-evidence-lab
+spec:
+  backoffLimit: 0
+  activeDeadlineSeconds: 300
+  template:
+    metadata:
+      labels:
+        app: tc29-synthetic-evidence-lab
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: lab
+          image: python:3.12-alpine
+          command: ["python3", "/scripts/run_tc29_k8s_lab.py", "/evidence/run"]
+          env:
+            - name: POD_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.name
+          resources:
+            requests: {cpu: 50m, memory: 64Mi, ephemeral-storage: 32Mi}
+            limits: {memory: 256Mi, ephemeral-storage: 128Mi}
+          volumeMounts:
+            - {name: scripts, mountPath: /scripts, readOnly: true}
+            - {name: evidence, mountPath: /evidence}
+      volumes:
+        - name: scripts
+          configMap: {name: tc29-lab-scripts}
+        - name: evidence
+          emptyDir: {}
